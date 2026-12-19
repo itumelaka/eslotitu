@@ -269,7 +269,7 @@
       loadStudent();
     } else {
       $("staffTabs").hidden = false;
-      $("tabTetapButton").hidden = false;
+      $("tabTetapButton").hidden = !(session.role === "admin" || session.staffRole === "HEP");
       setTab("dashboard");
       loadDash();
     }
@@ -546,10 +546,15 @@
     const isPast = r.tarikh <= d.today;
     const open = ["DIJADUALKAN", "LAPOR_DIRI", "BERTUGAS"].indexOf(r.status) !== -1;
     const acts = [];
+    if (!can) return slotRowHtml(r, acts);
     if (isPast && (open || r.status === "TIDAK_LENGKAP")) acts.push(`<button class="eslot-mini green" type="button" data-act="SELESAI" data-id="${esc(r.slot_id)}">Tanda selesai</button>`);
     if (isPast && (open || r.status === "TIDAK_LENGKAP")) acts.push(`<button class="eslot-mini red" type="button" data-act="TIDAK_HADIR" data-id="${esc(r.slot_id)}">Tidak hadir</button>`);
     if (can && !r.slot_ganti_id && (r.status === "TIDAK_LENGKAP")) acts.push(`<button class="eslot-mini" type="button" data-act="GANTI" data-id="${esc(r.slot_id)}">+ Slot ganti</button>`);
     if (can && r.status !== "SELESAI" && r.status !== "DIBATALKAN") acts.push(`<button class="eslot-mini" type="button" data-act="BATAL" data-id="${esc(r.slot_id)}">Batal</button>`);
+    return slotRowHtml(r, acts);
+  }
+
+  function slotRowHtml(r, acts) {
     return `<div class="eslot-row">
       <div class="eslot-row-head"><div><strong>${esc(r.nama)}</strong> <span class="eslot-muted">${esc(r.kelas)}</span><br><span class="eslot-muted">${esc(fmtDate(r.tarikh, true))}${r.reban ? ` • Reban ${esc(r.reban)}` : ""}</span></div>${badge(r.status)}</div>
       <div class="eslot-times">
@@ -591,7 +596,7 @@
         <div class="eslot-kpi red"><span>Tidak hadir / lengkap</span><strong>${count(["TIDAK_HADIR", "TIDAK_LENGKAP"])}</strong></div>
       </div>
       <div class="eslot-rows">${rows.length ? rows.map((r) => slotRow(r, d)).join("") : `<div class="eslot-card"><p class="eslot-empty">Tiada slot dalam paparan ini.</p></div>`}</div>
-      <p class="eslot-muted" style="margin-top:12px">Pelatih yang belum lapor diri selepas ${esc(fmtTime(d.waktu.lapor_tamat))} ditanda Tidak Hadir dan slot ganti ditambah automatik. Pengesahan staf tidak diwajibkan.</p>`;
+      <p class="eslot-muted" style="margin-top:12px">Pelatih yang belum lapor diri selepas ${esc(fmtTime(d.waktu.lapor_tamat))} ditanda Tidak Hadir dan slot ganti ditambah automatik. Pengesahan staf tidak diwajibkan.${d.staf.boleh_tetapkan ? "" : " Akaun Warden: paparan pantau sahaja."}</p>`;
     panel.querySelectorAll("[data-filter]").forEach((b) => b.addEventListener("click", () => { state.dashFilter = b.dataset.filter; paintStaff(); }));
     bindActs(panel);
   }
@@ -608,7 +613,7 @@
   }
 
   function paintTetap(panel, d) {
-    if (!d.staf.boleh_tetapkan) { panel.innerHTML = `<div class="eslot-card"><p>Pelayan belum benarkan akaun ini menetapkan slot. Muat semula halaman.</p></div>`; return; }
+    if (!d.staf.boleh_tetapkan) { panel.innerHTML = `<div class="eslot-card"><p>Hanya HEP atau Admin boleh menetapkan hukuman slot. Warden boleh memantau dashboard sahaja.</p></div>`; return; }
     const dates = upcomingWeekendDates(8);
     const q = (panel.querySelector("#tetapSearch") || {}).value || "";
     const keptDates = Array.from(panel.querySelectorAll("[data-date]:checked")).map((c) => c.value);
