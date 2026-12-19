@@ -269,7 +269,7 @@
       loadStudent();
     } else {
       $("staffTabs").hidden = false;
-      $("tabTetapButton").hidden = !(session.role === "admin" || session.staffRole === "HEP");
+      $("tabTetapButton").hidden = false;
       setTab("dashboard");
       loadDash();
     }
@@ -608,7 +608,7 @@
   }
 
   function paintTetap(panel, d) {
-    if (!d.staf.boleh_tetapkan) { panel.innerHTML = `<div class="eslot-card"><p>Hanya HEP atau Admin boleh menetapkan hukuman slot.</p></div>`; return; }
+    if (!d.staf.boleh_tetapkan) { panel.innerHTML = `<div class="eslot-card"><p>Pelayan belum benarkan akaun ini menetapkan slot. Muat semula halaman.</p></div>`; return; }
     const dates = upcomingWeekendDates(8);
     const q = (panel.querySelector("#tetapSearch") || {}).value || "";
     const keptDates = Array.from(panel.querySelectorAll("[data-date]:checked")).map((c) => c.value);
