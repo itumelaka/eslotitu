@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>eSlot ITU — Hukuman Slot</title>
+    <meta name="theme-color" content="#152E40">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="eSlot">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/style.css?v=2.4.0-r31">
+    <link rel="stylesheet" href="assets/theme.css?v=3">
+    <link rel="stylesheet" href="assets/glass.css?v=3">
+    <link rel="stylesheet" href="eslot.css?v=1">
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="app-header-inner">
+        <div class="eslot-brand" aria-label="eSlot ITU SKM OLP">
+          <img src="icons/icon-192.png" alt="" aria-hidden="true">
+          <div>
+            <strong>e<span>Slot</span></strong>
+            <small>Hukuman Slot Reban • SKM OLP Institut Teknologi Unggas</small>
+          </div>
+        </div>
+        <div class="time-card time-metadata" aria-live="polite">
+          <span id="todayDate">-</span>
+          <span class="time-metadata-separator" aria-hidden="true">•</span>
+          <strong id="todayDay">-</strong>
+          <span class="time-metadata-separator" aria-hidden="true">•</span>
+          <span id="currentTime">-</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="auth-loading" id="authLoading" role="status" aria-live="polite" hidden>
+        <div class="auth-loading-card">
+          <div class="auth-loading-orb" aria-hidden="true"><span></span></div>
+          <div>
+            <strong id="authLoadingTitle">Sedang log masuk...</strong>
+            <p id="authLoadingDetail">Mengesahkan akses dan memuatkan paparan</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="access-screen" id="accessScreen">
+        <div class="section-heading access-heading">
+          <img class="access-logo" src="icons/icon-192.png" alt="" aria-hidden="true">
+          <div class="access-heading-copy">
+            <h2>Masuk eSlot</h2>
+            <p>Sila pilih peranan anda.</p>
+          </div>
+          <button class="admin-management-button" type="button" data-role-choice="admin">
+            <span class="admin-management-mark" aria-hidden="true"></span>
+            <strong>Admin</strong>
+          </button>
+        </div>
+
+        <div class="role-grid clay-role-nav" id="roleGrid">
+          <button class="role-card clay-role-button" type="button" data-role-choice="student">
+            <span class="role-card-icon" aria-hidden="true">🎓</span>
+            <strong>Pelatih</strong>
+            <span>Lapor diri dan hantar gambar hukuman slot.</span>
+          </button>
+          <button class="role-card clay-role-button" type="button" data-role-choice="warden">
+            <span class="role-card-icon" aria-hidden="true">◆</span>
+            <strong>Staf &amp; HEP</strong>
+            <span>Tetapkan hukuman dan pantau kehadiran slot.</span>
+          </button>
+        </div>
+
+        <form class="access-panel" id="studentLoginPanel" data-panel="student">
+          <div class="access-panel-heading">
+            <span class="access-panel-icon" aria-hidden="true">🎓</span>
+            <div>
+              <h3>Masuk sebagai Pelatih</h3>
+              <p>Guna nama dan No. Matrik yang sama seperti eOuting.</p>
+            </div>
+          </div>
+          <div class="student-class-filter">
+            <span>Pilih Kelas</span>
+            <div class="student-class-pills" id="studentClassFilter" role="group" aria-label="Pilih kelas"></div>
+          </div>
+          <label for="studentLoginSelect">Nama Pelatih</label>
+          <select id="studentLoginSelect" required disabled>
+            <option value="">Memuatkan senarai pelatih...</option>
+          </select>
+          <label for="matricInput">No. Matrik</label>
+          <input id="matricInput" type="text" placeholder="Contoh: xxxx-xxxx" autocomplete="off" required>
+          <label class="remember-device">
+            <input id="studentRememberInput" type="checkbox">
+            <span>Ingat peranti ini</span>
+          </label>
+          <button class="primary-action access-submit" type="submit">Masuk sebagai Pelatih <span aria-hidden="true">→</span></button>
+          <p class="form-message" id="studentLoginMessage" aria-live="polite"></p>
+        </form>
+
+        <form class="access-panel" id="wardenLoginPanel" data-panel="warden" autocomplete="off">
+          <h3>Masuk sebagai Staf / HEP</h3>
+          <label for="wardenSelect">Nama Staf / HEP</label>
+          <select id="wardenSelect" required><option value="">Memuatkan...</option></select>
+          <label for="wardenPinInput">PIN</label>
+          <input id="wardenPinInput" type="password" inputmode="numeric" autocomplete="current-password" required>
+          <button class="primary-action" type="submit">Masuk sebagai Staf / HEP</button>
+          <p class="form-message" id="wardenLoginMessage" aria-live="polite"></p>
+        </form>
+
+        <form class="access-panel" id="adminLoginPanel" data-panel="admin" autocomplete="off">
+          <h3>Masuk sebagai Admin</h3>
+          <label for="adminIdentityInput">ID atau Nama Admin</label>
+          <input id="adminIdentityInput" type="text" autocomplete="username" required>
+          <label for="adminPinInput">PIN</label>
+          <input id="adminPinInput" type="password" inputmode="numeric" autocomplete="current-password" required>
+          <button class="primary-action" type="submit">Masuk sebagai Admin</button>
+          <p class="form-message" id="adminLoginMessage" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="app-workspace" id="appWorkspace">
+        <div class="session-bar">
+          <div>
+            <span id="sessionRole">-</span>
+            <strong id="sessionName">-</strong>
+          </div>
+          <button class="secondary-action" id="logoutButton" type="button">Log Keluar</button>
+        </div>
+
+        <section class="eslot-card eslot-lime eslot-announce" id="pengumumanBanner" aria-live="polite" hidden></section>
+
+        <nav class="tabs" id="staffTabs" aria-label="Bahagian eSlot" hidden>
+          <button class="tab-button active" type="button" data-tab="dashboard">Dashboard</button>
+          <button class="tab-button" type="button" data-tab="tetap" id="tabTetapButton">Tetapkan Slot</button>
+          <button class="tab-button" type="button" data-tab="pelatih">Pelatih</button>
+          <button class="tab-button" type="button" data-tab="sejarah">Sejarah</button>
+        </nav>
+
+        <section class="tab-panel" id="studentPanel"></section>
+        <section class="tab-panel" id="dashboardPanel"></section>
+        <section class="tab-panel" id="tetapPanel"></section>
+        <section class="tab-panel" id="pelatihPanel"></section>
+        <section class="tab-panel" id="sejarahPanel"></section>
+      </section>
+
+      <p class="eslot-footer">eSlot ITU • v1.0.0 • data dikongsi dengan <a href="https://itumelaka.github.io/eouting/">eOuting</a></p>
+    </main>
+
+    <input type="file" accept="image/*" capture="user" id="slotPhotoInput" hidden>
+    <script src="assets/dialog.js?v=3"></script>
+    <script src="eslot.js?v=1"></script>
+  </body>
+</html>

@@ -1,0 +1,574 @@
+/* eOuting tema Navy + Lime (#152E40 / #CEFF52, 15 Dis 2026; asal tema Sage): dijana daripada style.css + pelarasan di hujung fail. */
+:root{--line:#d2dce3;--navy:#152e40;--navy-2:#1d3a50;--deep-navy:#152e40;--primary:#152e40;--primary-dark:#0e2230;--danger:#b8323d;--success:#1f6b49;--info:#24465c;--lime:#ceff52;--lime-dark:#b5e63a}
+body{background:none}
+.app-header{background:#ffffff}
+.time-card{box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.auth-loading-card{border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.auth-loading-orb{background:#152e40;box-shadow:none}
+.auth-loading-orb span{border:3px solid #d2dce3;border-top-color:#d2dce3}
+.clay-role-button{border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.clay-role-button:active, .clay-role-button.active{box-shadow:none}
+.role-card:hover{border-color:#d2dce3}
+.secondary-action{color:#152e40}
+.tab-button.active{color:#152e40}
+.notice.ok{border-color:#d2dce3}
+.overnight-fields{border-color:#d2dce3}
+input, select, textarea{border:1px solid #d2dce3}
+input:focus, select:focus, textarea:focus{box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.remember-device{border:1px solid #d2dce3}
+.primary-action, .action-button{color:#152e40}
+#requestForm .primary-action.is-loading:disabled{background:#ffffff;box-shadow:0 2px 10px rgba(21,46,64,0.07);color:#152e40}
+.record-actions .action-button.is-loading:disabled{background:#ffffff;box-shadow:0 2px 10px rgba(21,46,64,0.07);color:#152e40}
+.student-submit-spinner{border:3px solid #d2dce3;border-top-color:#d2dce3}
+.reject-button:hover{background:#fbe9ea}
+.form-message:not(:empty){border:1px solid #d2dce3;box-shadow:none}
+.toast-card{border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.toast-icon{box-shadow:none;color:#152e40}
+.toast-close{border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.toast-close:focus{box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.toast-action{color:#152e40}
+.checklist-filter-pill{border:1px solid #d2dce3}
+.checklist-filter-pill.active{color:#152e40}
+.student-class-pill{border:1px solid #d2dce3}
+.student-class-pill.active{color:#152e40}
+.warden-loading{border:1px dashed #d2dce3}
+.warden-reload-action{border-top:1px solid #d2dce3}
+.app-reload-subtle-button{border:1px solid #d2dce3}
+.app-reload-subtle-button:hover{border-color:#d2dce3}
+.semester-checklist-item{border:1px solid #d2dce3}
+.semester-checklist-item:hover, .semester-checklist-item:focus{border-color:#d2dce3}
+.semester-checklist-item.is-readonly:hover, .semester-checklist-item.is-readonly:focus{border-color:#d2dce3}
+.record-card-focus{box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.student-history-compact-list{border:1px solid #d2dce3}
+.student-history-compact-row + .student-history-compact-row{border-top:1px solid #d2dce3}
+.history-card{border:1px solid #d2dce3;border-left:4px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.history-toggle{border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.history-toggle:hover{border-color:#d2dce3}
+.history-details{border-top:1px solid #d2dce3}
+.record-card.overnight-card{box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.warden-priority-cue{border:1px solid #d2dce3}
+.badge-emergency{color:#152e40}
+.badge-overnight{color:#152e40}
+.empty-state{border:1px dashed #d2dce3}
+.system-refresh-button{border:1px solid #d2dce3}
+.system-refresh-button:hover{border-color:#d2dce3}
+.monitor-loading{border:1px dashed #d2dce3}
+.monitor-out-card.is-active-count{box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.monitor-name-row{border:1px solid #d2dce3}
+.monitor-name-legend{border-top:1px solid #d2dce3}
+.current-hostel-summary, .current-hostel-roster{border:1px solid #d2dce3;border-left:6px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.current-hostel-kpi, .current-hostel-group-count{border:1px solid #d2dce3}
+.current-hostel-group-roster{border:1px solid #d2dce3}
+.current-hostel-group-roster ul{border-top:1px solid #d2dce3}
+.current-hostel-empty-group{border-top:1px solid #d2dce3}
+.stats-filter-card{border:1px solid #d2dce3}
+.student-annual-summary{border:1px solid #d2dce3}
+.individual-stats-table-wrap{border:1px solid #d2dce3}
+.individual-stats-table th, .individual-stats-table td{border-bottom:1px solid #d2dce3}
+.leaderboard-card, .class-summary-card{border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.leaderboard-top-2{border-left-color:#d2dce3}
+.leaderboard-rank{color:#152e40}
+.live-retry-button{box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.quick-filter-button{border:1px solid #d2dce3}
+.quick-filter-button.active{color:#152e40}
+.return-selfie-proof{border:1px solid #d2dce3}
+.return-selfie-proof-complete{border-color:#d2dce3}
+:root{--clay-line:#d2dce3;--clay-blue:#152e40;--clay-cyan:#152e40;--clay-orange:#fdf3da;--clay-green:#ffffff;--clay-turquoise:#ffffff;--clay-amber:#fdf3da;--clay-danger:#b8323d}
+.app-header{background:#ffffff;border-bottom:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.time-card{border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.access-logo{box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.role-card.clay-role-button{border:1px solid color-mix(in srgb, var(--role-accent) 25%, #d2dce3)}
+.role-card.clay-role-button::before{box-shadow:none}
+.role-card.clay-role-button::after{box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.role-card.clay-role-button:hover{border-color:color-mix(in srgb, var(--role-accent) 48%, #d2dce3)}
+.tab-button{border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.tab-button.active{background:#ffffff;border-color:#d2dce3;box-shadow:none;color:#152e40}
+.identity-panel{box-shadow:none}
+.emergency-fields, .overnight-fields{box-shadow:none}
+input, select, textarea{border:1px solid #d2dce3;box-shadow:none}
+input:focus, select:focus, textarea:focus{box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.primary-action, .secondary-action, .danger-action, .success-action, .action-button, .live-retry-button, .toast-action{border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.primary-action{background:#ffffff}
+.secondary-action{background:#ffffff}
+.danger-action, .reject-button{background:#b8323d;color:#152e40}
+.success-action, .approve-button, .in-button{background:#ffffff;color:#152e40}
+.out-button{background:#fdf3da;color:#152e40}
+.out-button:hover{background:#fdf3da}
+.in-button:hover{background:#ffffff}
+.record-actions .out-button.is-loading:disabled{background:#fdf3da}
+.record-actions .in-button.is-loading:disabled{background:#ffffff}
+.guard-list-title-in{border-left-color:#d2dce3}
+.guard-action-cue-in{border-color:#d2dce3}
+.guard-return-card{border-top-color:#d2dce3}
+.guard-record-details{border-top:1px solid #d2dce3}
+.guardian-contact-panel{border:1px solid #d2dce3}
+@media (max-width: 719px){
+.individual-stats-table tr{border:1px solid #d2dce3}
+.individual-stats-table td{border-bottom:1px solid #d2dce3}
+}
+button:disabled, .primary-action:disabled, .secondary-action:disabled, .danger-action:disabled, .success-action:disabled, .action-button:disabled{box-shadow:none}
+.status-badge, .status-pill, .badge-selfie-pending, .badge-selfie-submitted{border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.admin-dashboard-heading{border:1px solid #d2dce3}
+.admin-type-card.is-inactive{border-left-color:#d2dce3}
+.admin-type-card-heading{border-bottom:1px solid #d2dce3}
+.admin-type-card small{border:1px solid #d2dce3}
+.admin-type-meta > div{border:1px solid #d2dce3;box-shadow:none}
+.admin-editor-heading{border-bottom:1px solid #d2dce3}
+.admin-form-grid{border:1px solid #d2dce3;box-shadow:none}
+.admin-config-fieldset{box-shadow:none}
+.admin-config-fieldset + .admin-config-fieldset{border-color:#d2dce3}
+.admin-config-fieldset legend{border:1px solid #d2dce3}
+.admin-checkbox-grid label, .remember-device{border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.admin-checkbox-grid label:hover{border-color:#d2dce3}
+.admin-checkbox-grid label:has(input:checked){border-color:#d2dce3}
+.beta-api-indicator{border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.student-current-status-section{border:1px solid #d2dce3;border-left:7px solid var(--clay-blue, #d2dce3);box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.student-operational-guidance, .student-lifecycle-guidance{border:1px solid #d2dce3}
+.student-guidance-fact{border:1px solid #d2dce3}
+.student-status-normal{border-left-color:#d2dce3}
+.student-status-review{border-color:#d2dce3;border-left-color:#d2dce3}
+.student-completed-guidance{border-left-color:#d2dce3}
+.student-active-request-notice{border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+:where(button, .return-selfie-picker):not(:disabled):not([aria-disabled="true"]):active{box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+@media (hover: hover) and (pointer: fine){
+:where(button, .return-selfie-picker):disabled:hover, :where(button, .return-selfie-picker)[aria-disabled="true"]:hover{box-shadow:none}
+}
+.has-loading-indicator::before{border:2px solid #d2dce3}
+.admin-management-button{border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.admin-management-mark{background:#ffffff;border:3px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.admin-management-button:focus-visible{box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.announcement-banner{border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.profile-photo-frame{border:2px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.profile-photo-source-sheet{border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.profile-photo-preview-trigger:hover{box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.profile-photo-preview-trigger:focus-visible{box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.student-cancel-sheet{border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.profile-photo-modal-dialog{box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.profile-photo-modal-close{box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.profile-photo-modal-close:focus-visible{box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.admin-subnav{border:1px solid #d2dce3}
+.admin-kpi-card{border:1px solid #d2dce3}
+.admin-kpi-card.active{box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.admin-ops-kpi-needs-review{border-color:#d2dce3}
+.admin-action-queue{border:1px solid #d2dce3}
+.admin-action-card{border:1px solid #d2dce3;border-left:6px solid #d2dce3}
+.admin-action-needs-review{border-left-color:#d2dce3}
+.admin-ops-card,.admin-staff-card{border:1px solid #d2dce3}
+.admin-ops-urgency{border:1px solid #d2dce3}
+.admin-ops-urgency-review{border-color:#d2dce3}
+.admin-master-table th,.admin-master-table td{border-bottom:1px solid #d2dce3}
+.admin-subtab.active{background:#152e40;box-shadow:0 2px 10px rgba(21,46,64,0.07);color:#152e40}
+.admin-student-subtab.active{box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.admin-announcement-form{border:1px solid #d2dce3}
+.admin-announcement-options label{border:1px solid #d2dce3}
+.admin-config-status summary{border:1px solid #d2dce3}
+.admin-config-status-dot{background:#ffffff}
+.admin-config-status[data-state="active"] .admin-config-status-dot{background:#ffffff}
+.admin-config-status[data-state="legacy"] .admin-config-status-dot{background:#fdf3da}
+.admin-config-status[data-state="issue"] .admin-config-status-dot{background:#b8323d}
+.admin-config-status-popover{border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.admin-migration-tools{border-top:1px solid #d2dce3}
+.admin-dynamic-login-tools{border-top:1px solid #d2dce3}
+.admin-student-config-card{border:1px solid #d2dce3}
+.admin-student-card{border:1px solid #d2dce3}
+:root{--access-navy-950:#ffffff;--access-navy-900:#ffffff;--access-navy-800:#ffffff;--access-blue-700:#152e40;--access-blue-500:#152e40;--access-off-white:#152e40;--access-muted:#4d6170;--access-line:#d2dce3;--access-glass:#ffffff;--access-panel-start:#ffffff;--access-panel-end:#ffffff;--access-card-start:#ffffff;--access-card-end:#ffffff;--access-control-surface:#ffffff}
+body:has(#accessScreen:not(.hidden)){background:#ffffff;color:#152e40}
+body:has(#accessScreen:not(.hidden))::before{background-image:none}
+body:has(#accessScreen:not(.hidden))::after{border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+body:has(#accessScreen:not(.hidden)) .app-header{background:#ffffff;border-bottom:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+body:has(#accessScreen:not(.hidden)) .time-card{color:#152e40}
+body:has(#accessScreen:not(.hidden)) .time-card::before{color:#1f6b49}
+body:has(#accessScreen:not(.hidden)) .time-card strong{color:#152e40}
+body:has(#accessScreen:not(.hidden)) .time-card span{color:#152e40}
+body:has(#accessScreen:not(.hidden)) .time-card .time-metadata-separator{color:#1f6b49}
+.data-mode-indicator{background:#ffffff;border:1px solid #d2dce3;color:#152e40}
+.data-mode-indicator::before{background:#152e40;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.data-mode-indicator[data-mode-state="mock"]{color:#7a5200}
+.data-mode-indicator[data-mode-state="unstable"]{color:#a3262f}
+body:has(#accessScreen:not(.hidden)) .access-heading{background:#ffffff;box-shadow:0 2px 10px rgba(21,46,64,0.07);color:#152e40}
+body:has(#accessScreen:not(.hidden)) .access-logo{border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+.access-eyebrow{color:#1f6b49}
+body:has(#accessScreen:not(.hidden)) .access-heading h2{color:#152e40}
+body:has(#accessScreen:not(.hidden)) .admin-management-button{border:1px solid #d2dce3;color:#152e40}
+body:has(#accessScreen:not(.hidden)) .admin-management-mark{border-color:#d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+body:has(#accessScreen:not(.hidden)) .role-card.clay-role-button{--role-accent:#152e40;background:none;border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07);color:#152e40}
+body:has(#accessScreen:not(.hidden)) .role-card.clay-role-button::before{background:none}
+body:has(#accessScreen:not(.hidden)) .role-card-icon{color:#152e40}
+body:has(#accessScreen:not(.hidden)) .role-card.clay-role-button strong{color:#152e40}
+body:has(#accessScreen:not(.hidden)) .role-card[data-role-choice="student"]{--role-accent:#152e40}
+body:has(#accessScreen:not(.hidden)) .role-card[data-role-choice="guard"]{--role-accent:#fdf3da}
+body:has(#accessScreen:not(.hidden)) .role-card[data-role-choice="monitor"]{--role-accent:#152e40}
+body:has(#accessScreen:not(.hidden)) .role-card.clay-role-button:hover{box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+body:has(#accessScreen:not(.hidden)) .role-card.clay-role-button.active, body:has(#accessScreen:not(.hidden)) .role-card.clay-role-button[aria-pressed="true"]{background:#ffffff;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+body:has(#accessScreen:not(.hidden)) .access-panel{background:none;border:1px solid #d2dce3;border-top:3px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07);color:#152e40}
+body:has(#accessScreen:not(.hidden)) #wardenLoginPanel{border-top-color:#d2dce3}
+body:has(#accessScreen:not(.hidden)) #adminLoginPanel{border-top-color:#d2dce3}
+.access-panel-icon{border:1px solid #d2dce3}
+body:has(#accessScreen:not(.hidden)) .access-panel h3{color:#152e40}
+body:has(#accessScreen:not(.hidden)) .access-panel label, body:has(#accessScreen:not(.hidden)) .student-class-filter > span{color:#152e40}
+body:has(#accessScreen:not(.hidden)) .access-panel input:not([type="checkbox"]), body:has(#accessScreen:not(.hidden)) .access-panel select{border:1px solid #d2dce3}
+body:has(#accessScreen:not(.hidden)) .student-class-pill{background:#ffffff;border:1px solid #d2dce3;color:#152e40}
+body:has(#accessScreen:not(.hidden)) .student-class-pill:hover{background:#152e40;border-color:#d2dce3}
+body:has(#accessScreen:not(.hidden)) .student-class-pill.active, body:has(#accessScreen:not(.hidden)) .student-class-pill[aria-pressed="true"]{background:#152e40;border-color:#d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07);color:#152e40}
+body:has(#accessScreen:not(.hidden)) .remember-device{background:#ffffff;border:1px solid #d2dce3;color:#152e40}
+body:has(#accessScreen:not(.hidden)) .access-panel .primary-action{background:#152e40;border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+body:has(#accessScreen:not(.hidden)) .form-message{color:#a3262f}
+body:has(#appWorkspace.active #pelajar.tab-panel.active){background:#ffffff;color:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active)::before{background-image:none}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) .session-bar{background:none;border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) .session-bar span{color:#1f6b49}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) .session-bar strong{color:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #logoutButton{border:1px solid #d2dce3;box-shadow:none;color:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) .announcement-banner{border-color:#d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07);color:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) .announcement-banner-label{color:#1f6b49}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) .announcement-banner-copy, body:has(#appWorkspace.active #pelajar.tab-panel.active) .announcement-banner-updated{color:#4d6170}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #ruleNotice{background:#fdf3da;color:#7a5200}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #ruleNotice.ok{background:#ffffff;border-color:#d2dce3;border-left-color:#d2dce3;color:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar{color:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .identity-panel{background:none;border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .identity-panel strong{color:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #loggedStudentMeta{color:#4d6170}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .profile-photo-frame{background:#ffffff;border-color:#d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07);color:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-profile-photo-picker{background:#ffffff;border:1px solid #d2dce3;color:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-current-status-section{background:none;border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-current-status-heading h2{color:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-current-status-kicker{color:#1f6b49}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-current-card{background:none;box-shadow:0 2px 10px rgba(21,46,64,0.07);color:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-current-card:has(.badge-returned){--student-state-accent:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-current-card h3, body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-current-card .record-detail strong, body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-next-action{color:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-current-card .record-meta, body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-current-card .record-times, body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-lifecycle-label{color:#4d6170}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-lifecycle-guidance, body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-operational-guidance{background:#ffffff;border-color:color-mix(in srgb, var(--student-state-accent) 35%, #d2dce3);color:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-urgency-title{color:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-guidance-fact{background:#ffffff;border-color:#d2dce3}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-guidance-fact span, body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-urgency-status{color:#4d6170}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-guidance-fact strong{color:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-current-empty{background:#ffffff;border:1px dashed #d2dce3;color:#4d6170}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-active-request-notice{background:#ffffff;border:1px solid #d2dce3;border-left:5px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07);color:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-active-request-notice strong{color:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-active-request-notice p{color:#4d6170}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-request-heading h2{color:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar #requestForm{background:none;border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07);color:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar #requestForm label{color:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar #requestForm :where(input, select, textarea){border:1px solid #d2dce3}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar #requestForm .overnight-fields, body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar #requestForm .emergency-fields{background:#ffffff;border-color:#d2dce3;box-shadow:none}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar #requestForm :where(.overnight-fields, .emergency-fields) h3{color:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar :where(.primary-action, .action-button){background:#152e40;border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07);color:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .secondary-action, body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .history-toggle{border:1px solid #d2dce3;color:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .danger-action{background:#fbe9ea;color:#a3262f}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar :where(button, .return-selfie-picker):disabled, body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar :where(button, .return-selfie-picker)[aria-disabled="true"]{background:#ffffff;border-color:#d2dce3;color:#4d6170}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .return-selfie-proof{background:#ffffff;border-color:#d2dce3;color:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .return-selfie-preview{border:1px solid #d2dce3}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-outing-history{background:none;border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-annual-summary{background:#ffffff;border:1px solid #d2dce3;color:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-annual-summary strong{color:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-record-heading h3{color:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-history-compact-list{border-color:#d2dce3}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-history-compact-row + .student-history-compact-row{border-top-color:#d2dce3}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-history-date, body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-history-type{color:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-history-status, body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .student-history-compact-empty{color:#4d6170}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar .badge-returned{background:#152e40}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar :where(.badge-rejected, .badge-cancelled, .badge-late){background:#fbe9ea;color:#a3262f}
+body:has(#appWorkspace.active #warden.tab-panel.active){background:#ffffff;color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active)::before{background-image:none}
+body:has(#appWorkspace.active #warden.tab-panel.active) .session-bar{background:#ffffff;border:1px solid #d2dce3;border-left:5px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+body:has(#appWorkspace.active #warden.tab-panel.active) .session-bar span{color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) .session-bar strong{color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #logoutButton{background:#ffffff;border:1px solid #d2dce3;color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) .tabs{background:#ffffff;border:1px solid #d2dce3}
+body:has(#appWorkspace.active #warden.tab-panel.active) .tab-button{color:#4d6170}
+body:has(#appWorkspace.active #warden.tab-panel.active) .tab-button.active{background:#152e40;border-color:#d2dce3;color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) .announcement-banner{background:#ffffff;border-color:#d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07);color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) .announcement-banner-label{color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) .announcement-banner-copy, body:has(#appWorkspace.active #warden.tab-panel.active) .announcement-banner-updated{color:#4d6170}
+body:has(#appWorkspace.active #warden.tab-panel.active) #ruleNotice{background:#fdf3da;color:#7a5200}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden{color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .warden-operational-controls{background:#ffffff;border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .warden-operational-controls > small{color:#4d6170}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .warden-refresh-button, body:has(#appWorkspace.active #warden.tab-panel.active) #warden .app-reload-subtle-button{background:#ffffff;border:1px solid #d2dce3;color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .warden-loading{background:#ffffff;border-color:#d2dce3;color:#4d6170}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .warden-reload-action{border-top-color:#d2dce3}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .current-hostel-roster{background:#ffffff;border:1px solid #d2dce3;border-left:5px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .current-hostel-heading h3{color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .current-hostel-heading p{color:#4d6170}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .current-hostel-total{color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .current-hostel-group-roster{background:#ffffff;border-color:#d2dce3}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .current-hostel-group-roster summary{color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .current-hostel-group-roster ul, body:has(#appWorkspace.active #warden.tab-panel.active) #warden .current-hostel-empty-group{border-top-color:#d2dce3;color:#4d6170}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .warden-queue-title{color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .warden-queue-title-departure::before{background:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .record-card{background:#ffffff;border:1px solid #d2dce3;border-left:4px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07);color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .record-card.overnight-card{border-left-color:#d2dce3}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .record-card h3{color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .record-meta{color:#4d6170}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .profile-photo-frame{background:#ffffff;border-color:#d2dce3;color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .record-detail{background:#ffffff;border:1px solid #d2dce3;color:#4d6170}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .record-detail strong{color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .record-times{color:#4d6170}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .record-times span{background:#ffffff;border:1px solid #d2dce3}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .badge-returned{background:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .badge-emergency{background:#b8323d;color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .badge-overnight{background:#152e40;color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden :where(.badge-late, .badge-not-returned, .badge-rejected){background:#fbe9ea;color:#a3262f}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .warden-priority-cue{background:#ffffff;border-color:#d2dce3;color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .warden-priority-cue-emergency{background:#fbe9ea;color:#a3262f}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .warden-priority-cue-departure{background:#fdf3da;color:#7a5200}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .warden-priority-facts div{background:#ffffff}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .warden-urgency{background:#ffffff;border:1px solid #d2dce3;border-left:4px solid #d2dce3;color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .warden-urgency strong{color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .warden-urgency-normal{background:#ffffff;border-left-color:#d2dce3;color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .warden-urgency-due-soon{background:#fdf3da;color:#7a5200}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .warden-urgency-late{background:#fdf3da;color:#7a5200}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .warden-urgency-critical{background:#fbe9ea;color:#a3262f}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .warden-urgency-action-required{background:#152e40;border-color:#d2dce3;border-left-color:#d2dce3;color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .approve-button{background:#152e40;border:1px solid #d2dce3;color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .reject-button{background:#fbe9ea;color:#a3262f}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .guardian-contact-shortcut{border-top:1px solid #d2dce3}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .guardian-contact-button{background:#ffffff;border:1px solid #d2dce3;color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .guardian-contact-panel{background:#ffffff;border-color:#d2dce3;color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .guardian-contact-details dt{color:#1f6b49}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .guardian-contact-details dd{color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .guardian-call-link{background:#ffffff;border:1px solid #d2dce3;color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .warden-remote-cue{background:#ffffff;border:1px solid #d2dce3;border-left:4px solid #d2dce3}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .warden-remote-cue strong{color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .warden-remote-cue span{color:#1f6b49}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden #wardenDepartureConfirmationList .out-button{background:#ffffff;border:1px solid #d2dce3;color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .semester-checklist-panel{background:#ffffff;border:1px solid #d2dce3;border-left:4px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .semester-checklist-heading h3{color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .semester-checklist-heading span, body:has(#appWorkspace.active #warden.tab-panel.active) #warden .semester-checklist-summary{color:#4d6170}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .checklist-filter-pills{background:#ffffff;border:1px solid #d2dce3}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .checklist-filter-pill{border-color:#d2dce3;color:#4d6170}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .checklist-filter-pill.active{background:#152e40;border-color:#d2dce3;color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .checklist-copy-button{background:#ffffff;border:1px solid #d2dce3;color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .semester-checklist-item{background:#ffffff;border-color:#d2dce3;color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .semester-checklist-item:hover, body:has(#appWorkspace.active #warden.tab-panel.active) #warden .semester-checklist-item:focus-visible{background:#ffffff;border-color:#d2dce3}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .semester-checklist-main strong{color:#152e40}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .semester-checklist-main small, body:has(#appWorkspace.active #warden.tab-panel.active) #warden .semester-checklist-meta small, body:has(#appWorkspace.active #warden.tab-panel.active) #warden .semester-checklist-meta span{color:#4d6170}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden .empty-state{background:#ffffff;border-color:#d2dce3;color:#4d6170}
+body:has(#appWorkspace.active #warden.tab-panel.active) #warden :where(button, .action-button):disabled{background:#ffffff;border-color:#d2dce3;color:#4d6170}
+body:has(#appWorkspace.active #warden.tab-panel.active) .app-footer{color:#4d6170}
+body:has(#appWorkspace.active #guard.tab-panel.active){background:#ffffff;color:#152e40}
+body:has(#appWorkspace.active #guard.tab-panel.active)::before{background-image:none}
+body:has(#appWorkspace.active #guard.tab-panel.active) .session-bar{background:#ffffff;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+body:has(#appWorkspace.active #guard.tab-panel.active) .session-bar span{color:#7a5200}
+body:has(#appWorkspace.active #guard.tab-panel.active) .session-bar strong{color:#152e40}
+body:has(#appWorkspace.active #guard.tab-panel.active) #logoutButton{background:#fdf3da;color:#7a5200}
+body:has(#appWorkspace.active #guard.tab-panel.active) .tabs{background:#ffffff}
+body:has(#appWorkspace.active #guard.tab-panel.active) .tab-button{color:#4d6170}
+body:has(#appWorkspace.active #guard.tab-panel.active) .tab-button.active{background:#fdf3da;color:#152e40}
+body:has(#appWorkspace.active #guard.tab-panel.active) .announcement-banner{background:#ffffff;box-shadow:0 2px 10px rgba(21,46,64,0.07);color:#7a5200}
+body:has(#appWorkspace.active #guard.tab-panel.active) .announcement-banner-label{color:#7a5200}
+body:has(#appWorkspace.active #guard.tab-panel.active) .announcement-banner-copy, body:has(#appWorkspace.active #guard.tab-panel.active) .announcement-banner-updated{color:#4d6170}
+body:has(#appWorkspace.active #guard.tab-panel.active) #ruleNotice{background:#fdf3da;color:#7a5200}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard{color:#152e40}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .guard-dashboard-heading{background:#ffffff;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .guard-dashboard-kicker{color:#7a5200}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .guard-dashboard-heading h2{color:#152e40}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .guard-dashboard-heading p{color:#4d6170}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .guard-refresh-panel{background:#ffffff}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .guard-refresh-button{background:#fdf3da;color:#7a5200}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .guard-last-updated{color:#4d6170}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .guard-search-control{background:#ffffff}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .guard-search-icon{color:#7a5200}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard #guardStudentSearch{color:#152e40}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard #guardStudentSearch::placeholder{color:#4d6170}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .guard-search-control:focus-within{box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .guard-search-clear{color:#7a5200}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .guard-list-title{color:#152e40}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .guard-list-title::before{background:#fdf3da}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .guard-list-title-in::before{background:#152e40}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .guard-list-hint{color:#4d6170}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .record-card.guard-operational-card{background:#ffffff;box-shadow:0 2px 10px rgba(21,46,64,0.07);color:#152e40}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard #guardOutList .record-card.guard-operational-card{background:#ffffff;border-color:#d2dce3;border-left-color:#d2dce3}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .record-card.overnight-card{border-left-color:#d2dce3}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .record-card h3{color:#152e40}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .record-meta{color:#4d6170}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .profile-photo-frame{background:#ffffff;color:#7a5200}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .badge-request-type{background:#ffffff;color:#152e40}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .badge-emergency{background:#fbe9ea;color:#152e40}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .guard-emergency-safety{background:#fbe9ea;color:#a3262f}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .guard-urgency{background:#ffffff;border:1px solid #d2dce3;border-left:4px solid #d2dce3;color:#152e40}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .guard-urgency strong{color:#152e40}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .guard-urgency-normal{border-left-color:#d2dce3}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .guard-urgency-due-soon{background:#fdf3da;color:#7a5200}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .guard-urgency-late{background:#fdf3da;color:#7a5200}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .guard-urgency-critical{background:#fbe9ea;color:#a3262f}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .guard-urgency-action-required{background:#fbe9ea;border-left-color:#d2dce3;color:#152e40}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .guard-action-cue{background:#fdf3da;color:#7a5200}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .guard-action-cue-in{background:#ffffff;border-color:#d2dce3;color:#152e40}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .guard-direction-label{color:#152e40}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .out-button{background:#fdf3da;color:#152e40}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .in-button{background:#152e40;border:1px solid #d2dce3;color:#152e40}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard .empty-state{background:#ffffff;border:1px dashed #d2dce3;color:#4d6170}
+body:has(#admin.admin-dashboard.active){background:#ffffff;color:#152e40}
+body:has(#admin.admin-dashboard.active)::before{background-image:none}
+body:has(#admin.admin-dashboard.active) .session-bar{background:#ffffff;border:1px solid #d2dce3;border-left:5px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+body:has(#admin.admin-dashboard.active) .session-bar span{color:#1f6b49}
+body:has(#admin.admin-dashboard.active) .session-bar strong{color:#152e40}
+body:has(#admin.admin-dashboard.active) #logoutButton{background:#ffffff;border:1px solid #d2dce3;color:#152e40}
+body:has(#admin.admin-dashboard.active) .announcement-banner{background:#ffffff;border-color:#d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07);color:#152e40}
+body:has(#admin.admin-dashboard.active) .announcement-banner-label{color:#1f6b49}
+body:has(#admin.admin-dashboard.active) .announcement-banner-copy, body:has(#admin.admin-dashboard.active) .announcement-banner-updated{color:#4d6170}
+body:has(#admin.admin-dashboard.active) #ruleNotice{background:#ffffff;border:1px solid #d2dce3;border-left:4px solid #d2dce3;color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin{color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .admin-dashboard-heading{background:#ffffff;border:1px solid #d2dce3;border-left:5px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+body:has(#admin.admin-dashboard.active) #admin .admin-dashboard-kicker{color:#1f6b49}
+body:has(#admin.admin-dashboard.active) #admin .admin-dashboard-heading h2{color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .admin-dashboard-heading p{color:#4d6170}
+body:has(#admin.admin-dashboard.active) #admin .admin-subnav{background:#ffffff;border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+body:has(#admin.admin-dashboard.active) #admin .admin-subtab{color:#4d6170}
+body:has(#admin.admin-dashboard.active) #admin .admin-subtab.active{background:#152e40;border-color:#d2dce3;color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .admin-subpanel{background:#ffffff;border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+body:has(#admin.admin-dashboard.active) #admin .admin-section-toolbar, body:has(#admin.admin-dashboard.active) #admin .admin-student-editor-heading{border-bottom:1px solid #d2dce3}
+body:has(#admin.admin-dashboard.active) #admin :where(.admin-section-toolbar, .admin-student-editor-heading) h3, body:has(#admin.admin-dashboard.active) #admin .admin-action-queue-heading h4, body:has(#admin.admin-dashboard.active) #admin .admin-ops-list-title{color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin :where(.admin-section-toolbar, .admin-student-editor-heading) p, body:has(#admin.admin-dashboard.active) #admin .admin-action-queue-heading p, body:has(#admin.admin-dashboard.active) #admin .admin-last-updated{color:#4d6170}
+body:has(#admin.admin-dashboard.active) #admin .primary-action{background:#ffffff;border:1px solid #d2dce3;color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .secondary-action{background:#ffffff;border:1px solid #d2dce3;color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .danger-action{background:#fbe9ea;color:#a3262f}
+body:has(#admin.admin-dashboard.active) #admin .admin-kpi-card{background:#ffffff;border:1px solid #d2dce3;border-left:4px solid #d2dce3;color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .admin-kpi-card strong{color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .admin-kpi-card span{color:#4d6170}
+body:has(#admin.admin-dashboard.active) #admin .admin-kpi-card.active{border-color:#d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+body:has(#admin.admin-dashboard.active) #admin .admin-ops-kpi-due-soon{background:#fdf3da}
+body:has(#admin.admin-dashboard.active) #admin :where(.admin-ops-kpi-late, .admin-ops-kpi-critical){background:#fbe9ea;color:#a3262f}
+body:has(#admin.admin-dashboard.active) #admin .admin-ops-kpi-action-required{background:#fbe9ea;border-left-color:#d2dce3}
+body:has(#admin.admin-dashboard.active) #admin .admin-ops-kpi-needs-review{background:#ffffff;border-left-color:#d2dce3}
+body:has(#admin.admin-dashboard.active) #admin .admin-ops-kpi-pending-emergency{background:#fbe9ea}
+body:has(#admin.admin-dashboard.active) #admin .admin-current-hostel-roster{background:#ffffff;border:1px solid #d2dce3;border-left:5px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+body:has(#admin.admin-dashboard.active) #admin .admin-current-hostel-roster .current-hostel-heading h4{color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .admin-current-hostel-roster .current-hostel-heading p{color:#4d6170}
+body:has(#admin.admin-dashboard.active) #admin .admin-current-hostel-roster .current-hostel-status{color:#4d6170}
+body:has(#admin.admin-dashboard.active) #admin .admin-current-hostel-roster .current-hostel-status.error{color:#a3262f}
+body:has(#admin.admin-dashboard.active) #admin .admin-current-hostel-roster .current-hostel-total{color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .admin-current-hostel-roster .current-hostel-group-roster{background:#ffffff;border-color:#d2dce3}
+body:has(#admin.admin-dashboard.active) #admin .admin-current-hostel-roster .current-hostel-group-roster summary{color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .admin-current-hostel-roster :where(ul, .current-hostel-empty-group){border-top-color:#d2dce3;color:#4d6170}
+body:has(#admin.admin-dashboard.active) #admin .admin-action-queue{background:#ffffff;border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+body:has(#admin.admin-dashboard.active) #admin .admin-action-card{background:#ffffff;border-color:#d2dce3;border-left-color:#d2dce3;color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .admin-action-card header strong, body:has(#admin.admin-dashboard.active) #admin .admin-action-guidance{color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .admin-action-identity, body:has(#admin.admin-dashboard.active) #admin .admin-action-facts dt{color:#4d6170}
+body:has(#admin.admin-dashboard.active) #admin .admin-action-facts dd{color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .admin-action-lifecycle{background:#ffffff;color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .admin-action-action-required{background:#fbe9ea}
+body:has(#admin.admin-dashboard.active) #admin .admin-action-critical{background:#fbe9ea}
+body:has(#admin.admin-dashboard.active) #admin .admin-action-needs-review{background:#ffffff;border-left-color:#d2dce3}
+body:has(#admin.admin-dashboard.active) #admin .admin-action-pending-emergency{background:#fbe9ea}
+body:has(#admin.admin-dashboard.active) #admin .admin-action-review-copy{color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .admin-ops-card, body:has(#admin.admin-dashboard.active) #admin .admin-staff-card{background:#ffffff;border-color:#d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07);color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin :where(.admin-ops-card, .admin-staff-card) h4{color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin :where(.admin-ops-card, .admin-staff-card) p, body:has(#admin.admin-dashboard.active) #admin .admin-ops-summary, body:has(#admin.admin-dashboard.active) #admin .admin-ops-card dt{color:#4d6170}
+body:has(#admin.admin-dashboard.active) #admin .admin-ops-card dd{color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .admin-ops-card.is-late{background:#fbe9ea}
+body:has(#admin.admin-dashboard.active) #admin .admin-ops-status{background:#ffffff;color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .admin-ops-status.is-out{background:#b8323d;color:#7a5200}
+body:has(#admin.admin-dashboard.active) #admin .admin-ops-urgency{background:#ffffff;border-color:#d2dce3;color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .admin-ops-urgency-due-soon{background:#fdf3da;color:#7a5200}
+body:has(#admin.admin-dashboard.active) #admin :where(.admin-ops-urgency-late, .admin-ops-urgency-critical, .admin-ops-urgency-action-required){background:#fbe9ea;color:#a3262f}
+body:has(#admin.admin-dashboard.active) #admin .admin-ops-urgency-review{background:#ffffff;border-color:#d2dce3;color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .profile-photo-frame{background:#ffffff;border-color:#d2dce3;color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .admin-student-module-heading{background:#ffffff;border:1px solid #d2dce3}
+body:has(#admin.admin-dashboard.active) #admin .admin-student-subtabs{background:#ffffff;border:1px solid #d2dce3}
+body:has(#admin.admin-dashboard.active) #admin .admin-student-subtab{color:#4d6170}
+body:has(#admin.admin-dashboard.active) #admin .admin-student-subtab.active{background:#152e40;border-color:#d2dce3;color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .admin-config-status summary{background:#ffffff;border-color:#d2dce3;color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .admin-config-status[data-state="active"] .admin-config-status-dot{background:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .admin-config-status-popover{background:#ffffff;border-color:#d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07);color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .admin-config-status-popover ul:not([hidden]){color:#a3262f}
+body:has(#admin.admin-dashboard.active) #admin .admin-migration-tools, body:has(#admin.admin-dashboard.active) #admin .admin-dynamic-login-tools{background:#ffffff;border:1px solid #d2dce3}
+body:has(#admin.admin-dashboard.active) #admin .admin-migration-title{color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .admin-dynamic-login-heading strong{background:#ffffff;border:1px solid #d2dce3;color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .admin-migration-result > div{background:#ffffff;border:1px solid #d2dce3;color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .admin-migration-result dt, body:has(#admin.admin-dashboard.active) #admin .admin-migration-confirm{color:#4d6170}
+body:has(#admin.admin-dashboard.active) #admin .admin-student-filters, body:has(#admin.admin-dashboard.active) #admin .stats-filter-card, body:has(#admin.admin-dashboard.active) #admin .admin-master-filters{background:#ffffff;border:1px solid #d2dce3}
+body:has(#admin.admin-dashboard.active) #admin :where(label, legend){color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .admin-field-helper{color:#4d6170}
+body:has(#admin.admin-dashboard.active) #admin :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea){background:#ffffff;border-color:#d2dce3;color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin :where(input, select, textarea)::placeholder{color:#4d6170}
+body:has(#admin.admin-dashboard.active) #admin .admin-student-card, body:has(#admin.admin-dashboard.active) #admin .admin-student-config-card, body:has(#admin.admin-dashboard.active) #admin .admin-type-card{background:#ffffff;border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07);color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin :where(.admin-student-card, .admin-student-config-card, .admin-type-card) h4{color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin :where(.admin-student-card, .admin-student-config-card, .admin-type-card) p, body:has(#admin.admin-dashboard.active) #admin .admin-student-contact, body:has(#admin.admin-dashboard.active) #admin .admin-student-note{color:#4d6170}
+body:has(#admin.admin-dashboard.active) #admin .admin-student-note{background:#ffffff}
+body:has(#admin.admin-dashboard.active) #admin :where(.admin-student-card, .admin-student-config-card).is-inactive{background:#ffffff;border-color:#d2dce3}
+body:has(#admin.admin-dashboard.active) #admin .clay-status-badge.is-active{background:#ffffff;color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .clay-status-badge.is-inactive{background:#ffffff;color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .admin-student-id{background:#ffffff;color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .student-li-badge{background:#152e40;color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .admin-student-editor, body:has(#admin.admin-dashboard.active) #admin .admin-editor, body:has(#admin.admin-dashboard.active) #admin .admin-announcement-form{background:#ffffff;border:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07);color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin #adminNoGuardDepartureForm{border-left:4px solid #d2dce3}
+body:has(#admin.admin-dashboard.active) #admin .admin-announcement-boundary{background:#fdf3da;color:#7a5200}
+body:has(#admin.admin-dashboard.active) #admin .admin-announcement-state{color:#4d6170}
+body:has(#admin.admin-dashboard.active) #admin .admin-config-fieldset{background:#ffffff;border-color:#d2dce3}
+body:has(#admin.admin-dashboard.active) #admin .admin-config-fieldset > p{color:#4d6170}
+body:has(#admin.admin-dashboard.active) #admin .admin-checkbox-grid label, body:has(#admin.admin-dashboard.active) #admin .admin-announcement-options label{background:#ffffff;border-color:#d2dce3;color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .stats-section, body:has(#admin.admin-dashboard.active) #admin .admin-table-wrap{background:#ffffff;border:1px solid #d2dce3}
+body:has(#admin.admin-dashboard.active) #admin .admin-master-table{color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .admin-master-table th{background:#ffffff;color:#152e40}
+body:has(#admin.admin-dashboard.active) #admin .admin-master-table :where(th, td){border-bottom-color:#d2dce3}
+body:has(#admin.admin-dashboard.active) #admin .admin-master-table small{color:#4d6170}
+body:has(#admin.admin-dashboard.active) #admin .admin-master-details td{background:#ffffff}
+body:has(#admin.admin-dashboard.active) #admin .empty-state{background:#ffffff;border:1px dashed #d2dce3;color:#4d6170}
+body:has(#appWorkspace.active) .time-card{color:#152e40}
+body:has(#appWorkspace.active) .time-card strong{color:#152e40}
+body:has(#appWorkspace.active) .time-card span{color:#152e40}
+body:has(#appWorkspace.active) .time-card .time-metadata-separator{color:#1f6b49}
+body:has(#accessScreen:not(.hidden)) .access-panel :where(input, select):disabled{border-color:#d2dce3}
+body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar :where(button, .return-selfie-picker):disabled, body:has(#appWorkspace.active #pelajar.tab-panel.active) #pelajar :where(button, .return-selfie-picker)[aria-disabled="true"], body:has(#appWorkspace.active #warden.tab-panel.active) #warden :where(button, .action-button):disabled{background:#ffffff;border-color:#d2dce3;color:#152e40}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard :where(button, .action-button):disabled{background:#fdf3da;color:#7a5200}
+body:has(#admin.admin-dashboard.active) #admin :where(button, input, select, textarea):disabled{background:#ffffff;border-color:#d2dce3;color:#152e40;-webkit-text-fill-color:#152e40}
+body:has(#admin.admin-dashboard.active) #adminStatisticsPanel .student-record-heading h3{color:#152e40}
+body:has(#admin.admin-dashboard.active) #adminStatisticsPanel .student-record-heading p{color:#4d6170}
+body:has(#admin.admin-dashboard.active) #admin .admin-config-fieldset > p{color:#4d6170}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard #guardStudentSearch::placeholder{color:#4d6170}
+body:has(#admin.admin-dashboard.active) #admin :where(input, textarea)::placeholder{color:#4d6170}
+body:has(#appWorkspace.active #guard.tab-panel.active) #guard #guardStudentSearch:-webkit-autofill, body:has(#admin.admin-dashboard.active) #admin :where(input, textarea):-webkit-autofill{caret-color:#152e40;-webkit-text-fill-color:#152e40}
+body:has(#accessScreen:not(.hidden)) #publicMonitoringPanel .section-heading h2{color:#152e40}
+body:has(#accessScreen:not(.hidden)) #publicMonitoringPanel .section-heading p, body:has(#accessScreen:not(.hidden)) #publicMonitoringPanel #monitorLastUpdated{color:#4d6170}
+.trace-summary p{border:1px solid #d2dce3}
+#adminTraceReport th,#adminTraceReport td{border:1px solid #d2dce3}
+/* Pelarasan tema */
+html,body,body:has(#accessScreen:not(.hidden)),body:has(#appWorkspace.active .tab-panel.active),body:has(#admin.admin-dashboard.active){background:#eef2f4 !important;color:#152e40}
+body::before,body::after{display:none !important}
+body .app-header,body:has(#accessScreen:not(.hidden)) .app-header,body:has(#appWorkspace.active .tab-panel.active) .app-header,body:has(#admin.admin-dashboard.active) .app-header{background:#ffffff !important;border-bottom:1px solid #d2dce3;box-shadow:0 2px 10px rgba(21,46,64,0.07)}
+body .time-card,body .time-card *{color:#24465c !important;-webkit-text-fill-color:#24465c !important}
+body :is(.primary-action,.primary-action:hover,.tab-button.active,.admin-subtab.active,.admin-student-subtab.active,.student-class-pill.active){background:#152e40 !important;border-color:#152e40 !important;color:#ffffff !important;-webkit-text-fill-color:#ffffff !important}
+body :is(.primary-action,.tab-button.active,.admin-subtab.active,.admin-student-subtab.active,.student-class-pill.active) *{color:#ffffff !important;-webkit-text-fill-color:#ffffff !important}
+body :is(.primary-action:disabled){opacity:0.55}
+body #appWorkspace :is(.quick-filter-button,.tab-button:not(.active),.checklist-filter-pill:not(.active)){background:#ffffff !important;border-color:#d2dce3 !important;color:#24465c !important;-webkit-text-fill-color:#24465c !important}
+body #appWorkspace :is(.quick-filter-button.active,.checklist-filter-pill.active){background:#152e40 !important;border-color:#152e40 !important;color:#ffffff !important;-webkit-text-fill-color:#ffffff !important}
+body #appWorkspace :is(.quick-filter-button,.checklist-filter-pill).active *{color:#ffffff !important;-webkit-text-fill-color:#ffffff !important}
+body #appWorkspace #dashboard .section-heading h2,body #appWorkspace #adminMasterMessage{color:#152e40 !important;-webkit-text-fill-color:#152e40 !important}
+body #appWorkspace .status-pill.badge-returned,body #appWorkspace .status-pill.badge-returned *{color:#152e40 !important;-webkit-text-fill-color:#152e40 !important}
+body #appWorkspace .student-li-badge{color:#152e40 !important;-webkit-text-fill-color:#152e40 !important}
+@media (min-width:760px){
+body #admin.admin-dashboard.active{display:grid;grid-template-columns:190px minmax(0,1fr);column-gap:16px;align-items:start}
+body #admin.admin-dashboard.active>*{grid-column:2;min-width:0}
+body #admin.admin-dashboard.active>.admin-dashboard-heading{grid-column:1/-1}
+body #admin.admin-dashboard.active>.admin-subnav{grid-column:1;grid-row:2/span 20;display:flex;flex-direction:column;align-items:stretch;gap:6px;position:sticky;top:12px;overflow:visible;padding:10px;background:#ffffff !important}
+body #admin>.admin-subnav .admin-subtab{width:100%;min-width:0;text-align:left;justify-content:flex-start;white-space:normal;flex:0 0 auto}
+}
+@media (max-width:759px){
+body #admin.admin-dashboard.active{padding-bottom:84px}
+body #admin.admin-dashboard.active>.admin-subnav{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:60;margin:0;border-radius:14px 14px 0 0;background:#ffffff !important;box-shadow:0 -4px 16px rgba(21,46,64,0.14);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+}
+body .toast-card .toast-content *{color:#152e40 !important;-webkit-text-fill-color:#152e40 !important}
+body .toast-card{background:#ffffff !important;border-color:#d2dce3 !important}
+body #monitorSummary{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+body #appWorkspace .action-button.approve-button,body #appWorkspace .action-button.approve-button *{color:#ffffff !important;-webkit-text-fill-color:#ffffff !important}
+body #appWorkspace .action-button.approve-button{background:#152e40 !important;border-color:#152e40 !important}
+body #publicMonitoringPanel :is(h2,h3),body #publicMonitoringPanel .section-heading p{color:#152e40 !important;-webkit-text-fill-color:#152e40 !important}
+body .toast-card .toast-close{color:#152e40 !important;-webkit-text-fill-color:#152e40 !important;background:#eef2f4 !important}
+body .toast-card .toast-icon{color:#ffffff !important;-webkit-text-fill-color:#ffffff !important}
+body #appWorkspace .student-li-badge{background:#fdf3da !important}
+body .toast-card.success .toast-icon{background:#152e40 !important}
+body .session-bar .sound-toggle{margin-left:auto;margin-right:8px;min-width:44px;min-height:44px;flex:0 0 auto}
+/* 14 Dis 2026: Dashboard Hari Ini - label kad rekod (Jenis Permohonan:, Lokasi:, dll) putih atas putih kerana --deep-navy:#fff */
+body #appWorkspace #dashboard .record-card .record-detail strong,body #appWorkspace #dashboard .record-card .record-detail b{color:#152e40 !important;-webkit-text-fill-color:#152e40 !important}
+body #appWorkspace #dashboard .record-card .record-detail{color:#4d6170}
+body #appWorkspace #dashboard .record-card h3{color:#152e40}
+/* 15 Dis 2026 tema Navy + Lime: butang utama lime (teks navy), tab aktif navy, garis aksen lime */
+body #appWorkspace .primary-action:not(:disabled),body #admin .primary-action:not(:disabled){background:#ceff52 !important;border-color:#b5e63a !important;color:#152e40 !important;-webkit-text-fill-color:#152e40 !important}
+body #appWorkspace .primary-action:not(:disabled) *,body #admin .primary-action:not(:disabled) *{color:#152e40 !important;-webkit-text-fill-color:#152e40 !important}
+body #appWorkspace .primary-action:hover:not(:disabled),body #admin .primary-action:hover:not(:disabled){background:#b5e63a !important}
+body #appWorkspace .tab-button.active,body #admin .admin-tab.active,body #admin [role=tab][aria-selected=true]{background:#152e40 !important;border-color:#152e40 !important;color:#ffffff !important;-webkit-text-fill-color:#ffffff !important;box-shadow:inset 0 -3px 0 #ceff52}
+body #appWorkspace .tab-button.active *,body #admin .admin-tab.active *,body #admin [role=tab][aria-selected=true] *{color:#ffffff !important;-webkit-text-fill-color:#ffffff !important}
+body #appWorkspace .session-bar{border-left:5px solid #ceff52 !important}
+body .badge.badge-overnight{background:#152e40 !important;border-color:#152e40 !important;color:#ceff52 !important;-webkit-text-fill-color:#ceff52 !important}

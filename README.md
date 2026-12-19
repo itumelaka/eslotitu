@@ -1,0 +1,16 @@
+# eSlot ITU — Hukuman Slot Reban
+
+PWA pemantauan hukuman slot pelatih SKM OLP (Institut Teknologi Unggas). Rupa sama seperti eOuting dan **berkongsi backend Google Apps Script + Google Sheets eOuting** (tab `HUKUMAN_SLOT`).
+
+- Live: https://itumelaka.github.io/eslotitu/
+- Backend: `gas/Code.gs` dalam repo [itumelaka/eouting](https://github.com/itumelaka/eouting) (blok `eSLOT — HUKUMAN SLOT`).
+
+## Flow
+1. **HEP / Admin** tetapkan hukuman: pilih pelatih, tarikh Sabtu/Ahad (1 tarikh = 1 slot), sebab.
+2. Pelatih **automatik disekat outing** dalam eOuting pada hujung minggu slot (kecuali Kecemasan / Cuti Semester) dan ada amaran pada nama mereka.
+3. **Pengumuman** senarai pelatih slot hujung minggu ini (selepas log masuk).
+4. Pelatih dalam eSlot: **Lapor diri di Unit Biosekuriti** (selfie + GPS, radius 150 m, 6:00–12:00) → **Gambar bertugas** (pilih reban 1–10) → **Gambar habis kerja** (sebelum 2:00 ptg).
+5. Tidak lapor sebelum 12:00 → **TIDAK HADIR + slot ganti automatik** hujung minggu berikutnya. Tiada gambar habis sebelum 2:00 → TIDAK LENGKAP.
+6. **Dashboard** staf: hujung minggu ini, hari ini, akan datang, ringkasan baki slot pelatih, sejarah.
+
+Gaya: `assets/style.css`, `theme.css`, `glass.css`, `dialog.js` disalin daripada eOuting r31.
