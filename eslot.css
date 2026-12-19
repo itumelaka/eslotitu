@@ -97,5 +97,5 @@ html body:has(#accessScreen:not(.hidden)) .eslot-footer{color:rgba(255,255,255,.
 .eslot-ticker:hover .eslot-ticker-track{animation-play-state:paused}
 @keyframes eslotTicker{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 /* Teks wajib bergerak walaupun OS set "reduce motion" (glass.css matikan animasi dalam #accessScreen) */
-html body .eslot-ticker .eslot-ticker-track{animation:eslotTicker var(--dur,30s) linear infinite !important}
-html body .eslot-ticker:hover .eslot-ticker-track{animation-play-state:paused !important}
+html body #accessScreen .eslot-ticker .eslot-ticker-track,html body #appWorkspace .eslot-ticker .eslot-ticker-track,html body .eslot-ticker .eslot-ticker-track{animation:eslotTicker var(--dur,30s) linear infinite !important}
+html body #accessScreen .eslot-ticker:hover .eslot-ticker-track,html body .eslot-ticker:hover .eslot-ticker-track{animation-play-state:paused !important}
