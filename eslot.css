@@ -83,3 +83,17 @@ html body:has(#accessScreen:not(.hidden)) .eslot-footer{color:rgba(255,255,255,.
   .eslot-brand small{font-size:.7rem}
   .eslot-times{grid-template-columns:1fr}
 }
+
+/* Teks bergerak skrin depan: pelatih slot hujung minggu ini */
+.eslot-ticker{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:18px;
+  background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.06));border:1px solid rgba(206,255,82,.45);
+  box-shadow:0 18px 44px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);overflow:hidden}
+.eslot-ticker[hidden]{display:none}
+.eslot-ticker-label{flex:0 0 auto;padding:6px 10px;border-radius:999px;background:#ceff52;color:#152e40 !important;-webkit-text-fill-color:#152e40 !important;font-size:.78rem;font-weight:900;letter-spacing:.3px}
+.eslot-ticker-viewport{flex:1;overflow:hidden;white-space:nowrap;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.eslot-ticker-track{display:inline-block;padding-left:100%;white-space:nowrap;animation:eslotTicker var(--dur,30s) linear infinite;color:#fbf6f0;font-weight:700;font-size:.95rem}
+.eslot-ticker-track b{color:#ceff52}
+.eslot-ticker-track .sep{margin:0 14px;color:rgba(255,255,255,.45)}
+.eslot-ticker:hover .eslot-ticker-track{animation-play-state:paused}
+@keyframes eslotTicker{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.eslot-ticker-track{animation-duration:calc(var(--dur,30s) * 2)}}

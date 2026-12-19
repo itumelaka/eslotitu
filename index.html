@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="assets/style.css?v=2.4.0-r31">
     <link rel="stylesheet" href="assets/theme.css?v=3">
     <link rel="stylesheet" href="assets/glass.css?v=3">
-    <link rel="stylesheet" href="eslot.css?v=2">
+    <link rel="stylesheet" href="eslot.css?v=3">
   </head>
   <body>
     <header class="app-header">
@@ -53,6 +53,11 @@
             <strong>Admin</strong>
           </button>
         </div>
+
+        <section class="eslot-ticker" id="publicTicker" aria-label="Pengumuman hukuman slot minggu ini" hidden>
+          <strong class="eslot-ticker-label">📢 SLOT MINGGU INI</strong>
+          <div class="eslot-ticker-viewport"><div class="eslot-ticker-track" id="publicTickerTrack"></div></div>
+        </section>
 
         <div class="role-grid clay-role-nav" id="roleGrid">
           <button class="role-card clay-role-button" type="button" data-role-choice="student">
@@ -144,6 +149,6 @@
 
     <input type="file" accept="image/*" capture="user" id="slotPhotoInput" hidden>
     <script src="assets/dialog.js?v=3"></script>
-    <script src="eslot.js?v=2"></script>
+    <script src="eslot.js?v=3"></script>
   </body>
 </html>

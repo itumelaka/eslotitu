@@ -734,6 +734,30 @@
     loadPengumuman();
   }
 
+  // ---------- teks bergerak skrin depan (awam) ----------
+  async function loadTicker() {
+    const box = $("publicTicker");
+    try {
+      const data = await apiGet("getHukumanTicker");
+      const list = (data && data.senarai) || [];
+      const wk = (data && data.hujung_minggu) || [];
+      const parts = list.length
+        ? wk.map((d) => {
+          const rows = list.filter((r) => r.tarikh === d);
+          return rows.length ? `<b>${esc(fmtDate(d, true))}:</b> ${rows.map((r) => `${esc(r.nama)} (${esc(r.kelas)})`).join(", ")}` : "";
+        }).filter(Boolean)
+        : [`Tiada pelatih dikenakan hukuman slot hujung minggu ini (${esc(fmtDate(wk[0]))} – ${esc(fmtDate(wk[1]))}).`];
+      if (list.length) parts.push("Lapor diri di Unit Biosekuriti 6:00 pg – 12:00 tgh melalui eSlot");
+      const track = $("publicTickerTrack");
+      track.innerHTML = parts.join('<span class="sep">•</span>');
+      const len = track.textContent.length;
+      track.style.setProperty("--dur", `${Math.max(18, Math.round(len * 0.22))}s`);
+      box.hidden = false;
+    } catch (error) {
+      box.hidden = true;
+    }
+  }
+
   // ---------- mula ----------
   function restore() {
     try {
@@ -748,6 +772,8 @@
   tick();
   setInterval(tick, 1000);
   restore();
+  loadTicker();
+  setInterval(loadTicker, 5 * 60 * 1000);
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     navigator.serviceWorker.register("service-worker.js", { scope: "./" }).catch(() => null);
   }
