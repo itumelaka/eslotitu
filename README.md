@@ -1,4 +1,4 @@
-# eSlot ITU — Hukuman Slot Reban
+# eSlot ITU — Hukuman Slot
 
 PWA pemantauan hukuman slot pelatih SKM OLP (Institut Teknologi Unggas). Rupa sama seperti eOuting dan **berkongsi backend Google Apps Script + Google Sheets eOuting** (tab `HUKUMAN_SLOT`).
 
@@ -6,10 +6,10 @@ PWA pemantauan hukuman slot pelatih SKM OLP (Institut Teknologi Unggas). Rupa sa
 - Backend: `gas/Code.gs` dalam repo [itumelaka/eouting](https://github.com/itumelaka/eouting) (blok `eSLOT — HUKUMAN SLOT`).
 
 ## Flow
-1. **HEP / Admin sahaja** tetapkan hukuman (Warden pantau dashboard sahaja): pilih pelatih, tarikh Sabtu/Ahad (1 tarikh = 1 slot), sebab.
+1. **HEP / Admin sahaja** tetapkan hukuman (Warden pantau dashboard sahaja): pilih pelatih, tarikh Sabtu/Ahad (1 tarikh = 1 slot), sebab dan **tugas**. Tugas boleh berbeza bagi setiap pelatih, dan boleh ditukar melalui butang *Tukar tugas* sebelum pelatih mula bertugas.
 2. Pelatih **automatik disekat outing** dalam eOuting pada hujung minggu slot (kecuali Kecemasan / Cuti Semester) dan ada amaran pada nama mereka.
 3. **Pengumuman bergerak "SLOT MINGGU INI"** di page depan eSlot dan eOuting (nama, kelas, tarikh hujung minggu ini).
-4. Pelatih dalam eSlot: **Lapor diri di Unit Biosekuriti** (selfie + GPS, radius 150 m, 6:00–12:00) → **Gambar bertugas** (pilih reban 1–10) → **Gambar habis kerja** (sebelum 2:00 ptg).
+4. Pelatih dalam eSlot: **Lapor diri di Unit Biosekuriti** (selfie + GPS, radius 150 m, 6:00–12:00) → **Gambar bertugas** (pilih reban 1–10) → **Gambar habis kerja** (sebelum 2:00 ptg). Tugas **selain reban**: lapor diri di tempat tugas (dalam kawasan ITU) dan tiada nombor reban.
 5. Tidak lapor sebelum 12:00 → **TIDAK HADIR + slot ganti automatik** hujung minggu berikutnya. Tiada gambar habis sebelum 2:00 → TIDAK LENGKAP.
 6. **Telegram**: slot ditetapkan, setiap gambar pelatih dan tidak hadir dihantar ke bot & group eOuting.
 7. **Dashboard** staf: hujung minggu ini, hari ini, akan datang, ringkasan baki slot pelatih, sejarah.
@@ -22,6 +22,9 @@ Nota: Batal slot asal tidak membatalkan slot gantinya; batalkan slot ganti secar
 - Ikon PWA "eS" (navy). Header hijau + oren dengan logo veterinar, TVET dan Jata kekal asal.
 - Ticker dipaksa bergerak walaupun OS set *reduce motion*.
 
-## Versi (19 Dis 2026)
+## Versi 1.1.0 (23 Dis 2026)
+- HEP/Admin tentukan tugas hukuman setiap pelatih. Perlukan GAS production **Version 30**. Frontend `eslot.js?v=6`, `eslot.css?v=6`, cache `eslot-cache-v9`.
+
+## Versi 1.0.0 (19 Dis 2026)
 - GAS production **Version 24**. Frontend `eslot.js?v=5`, `eslot.css?v=5`, cache `eslot-cache-v8`.
 - Dokumentasi penuh: [docs/ESLOT.md](https://github.com/itumelaka/eouting/blob/main/docs/ESLOT.md) dalam repo eouting.

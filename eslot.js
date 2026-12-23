@@ -1,4 +1,4 @@
-// eSlot ITU — Hukuman Slot Reban. App berasingan; backend & data dikongsi dengan eOuting (GAS + Google Sheets).
+// eSlot ITU — Hukuman Slot. App berasingan; backend & data dikongsi dengan eOuting (GAS + Google Sheets).
 (function () {
   "use strict";
 
@@ -17,6 +17,9 @@
     TIDAK_LENGKAP: "Tidak lengkap",
     DIBATALKAN: "Dibatalkan"
   };
+  const TUGAS_REBAN = "Bertugas di reban";
+  const TUGAS_PILIHAN = [TUGAS_REBAN, "Kebersihan asrama", "Kebersihan surau", "Kebersihan dewan makan", "Kebersihan kelas / makmal", "Kawasan luar & landskap", "Bantu stor / pejabat"];
+  const TUGAS_LAIN = "__lain__";
   const HARI = ["Ahad", "Isnin", "Selasa", "Rabu", "Khamis", "Jumaat", "Sabtu"];
   const BULAN = ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai", "Ogos", "September", "Oktober", "November", "Disember"];
 
@@ -30,6 +33,9 @@
     pengumuman: null,
     tab: "dashboard",
     selected: new Set(),
+    tugasUtama: TUGAS_REBAN,
+    tugasPelatih: {},
+    tukar: "",
     dashFilter: "minggu",
     histFilter: "",
     pelatihFilter: "aktif",
@@ -74,6 +80,29 @@
 
   function badge(status) {
     return `<span class="eslot-badge ${esc(status)}">${esc(STATUS_LABEL[status] || status)}</span>`;
+  }
+
+  // Rekod daripada pelayan lama tiada medan tugas = reban.
+  function tugasOf(r) { return (r && r.tugas) || TUGAS_REBAN; }
+  function isReban(r) { return !r || r.tugas_reban !== false; }
+  function tempatLapor(r) { return isReban(r) ? "Unit Biosekuriti" : "tempat tugas"; }
+
+  function tugasOptions(value, first) {
+    const list = TUGAS_PILIHAN.slice();
+    if (value && value !== TUGAS_LAIN && list.indexOf(value) === -1) list.push(value);
+    return (first ? `<option value="">${esc(first)}</option>` : "") +
+      list.map((t) => `<option value="${esc(t)}" ${t === value ? "selected" : ""}>${esc(t)}</option>`).join("") +
+      `<option value="${TUGAS_LAIN}">Lain-lain (taip sendiri)…</option>`;
+  }
+
+  // Pulangkan tugas dipilih; "Lain-lain" membuka popup teks. null = dibatalkan.
+  async function bacaTugas(value) {
+    if (value !== TUGAS_LAIN) return value;
+    const text = window.ituPrompt
+      ? await window.ituPrompt("Tulis tugas dan tempat, contohnya: Cuci tandas Blok C", "", { title: "Tugas Lain", okText: "Guna" })
+      : window.prompt("Tulis tugas dan tempat:");
+    const clean = String(text || "").replace(/\s+/g, " ").trim().slice(0, 80).trim();
+    return clean.length >= 3 ? clean : null;
   }
 
   function popup(ok, message, title) {
@@ -323,9 +352,9 @@
       <h3>📢 Pengumuman Hukuman Slot — ${esc(fmtDate(wk[0]))} &amp; ${esc(fmtDate(wk[1]))}</h3>
       ${list.length ? byDate.map((g) => `
         <p class="eslot-muted"><strong>${esc(fmtDate(g.d, true))}</strong> — ${g.rows.length} pelatih</p>
-        ${g.rows.length ? `<ol>${g.rows.map((r) => `<li>${esc(r.nama)} <span class="eslot-muted">(${esc(r.kelas)})</span> ${badge(r.status)}${r.reban ? ` <span class="eslot-muted">Reban ${esc(r.reban)}</span>` : ""}</li>`).join("")}</ol>` : ""}
+        ${g.rows.length ? `<ol>${g.rows.map((r) => `<li>${esc(r.nama)} <span class="eslot-muted">(${esc(r.kelas)})</span> ${badge(r.status)} <span class="eslot-muted">${esc(tugasOf(r))}${r.reban ? ` • Reban ${esc(r.reban)}` : ""}</span></li>`).join("")}</ol>` : ""}
       `).join("") : `<p class="eslot-empty">Tiada pelatih dikenakan hukuman slot hujung minggu ini.</p>`}
-      <p class="eslot-muted">Lapor diri di Unit Biosekuriti ${esc(fmtTime((data.waktu || {}).lapor_mula))} – ${esc(fmtTime((data.waktu || {}).lapor_tamat))}.</p>`;
+      <p class="eslot-muted">Lapor diri melalui eSlot ${esc(fmtTime((data.waktu || {}).lapor_mula))} – ${esc(fmtTime((data.waktu || {}).lapor_tamat))}.</p>`;
   }
 
   // ---------- pelatih ----------
@@ -364,17 +393,19 @@
       const closed = idx === -1;
       const laporOpen = status === "DIJADUALKAN" && hm >= w.lapor_mula && hm < w.lapor_tamat;
       const habisOpen = hm < w.habis_tamat;
+      const reban = isReban(slot);
       const rebanOpts = Array.from({ length: st.jumlah_reban || 10 }, (_, i) => `<option value="${i + 1}">Reban ${i + 1}</option>`).join("");
       today = `
         <div class="eslot-card ${status === "SELESAI" ? "eslot-ok" : closed ? "eslot-warn" : "eslot-lime"}">
-          <div class="eslot-toolbar"><h2>🐔 Slot Hari Ini</h2>${badge(status)}</div>
+          <div class="eslot-toolbar"><h2>${reban ? "🐔" : "🧹"} Slot Hari Ini</h2>${badge(status)}</div>
+          <p><strong>Tugas: ${esc(tugasOf(slot))}</strong></p>
           <p class="eslot-muted">${esc(fmtDate(slot.tarikh, true))} • Sebab: ${esc(slot.sebab || "-")}</p>
           ${closed ? `<p><strong>${status === "TIDAK_HADIR" ? "Anda ditanda TIDAK HADIR. Slot ganti telah ditambah." : status === "TIDAK_LENGKAP" ? "Slot tidak lengkap (tiada gambar habis kerja). Sila jumpa HEP." : "Slot ini dibatalkan."}</strong></p>` : `
           <div class="eslot-steps">
-            ${stepHtml(1, "Lapor diri di Unit Biosekuriti", idx > 0 ? `Direkod ${esc(fmtTime(slot.masa_lapor))}` : `Selfie + GPS, dalam ${RADIUS_M} m dari Biosekuriti. Dibuka ${esc(fmtTime(w.lapor_mula))} – ${esc(fmtTime(w.lapor_tamat))}.`, idx > 0, idx === 0,
+            ${stepHtml(1, `Lapor diri di ${tempatLapor(slot)}`, idx > 0 ? `Direkod ${esc(fmtTime(slot.masa_lapor))}` : `Selfie + GPS, ${reban ? `dalam ${RADIUS_M} m dari Biosekuriti` : "di dalam kawasan ITU"}. Dibuka ${esc(fmtTime(w.lapor_mula))} – ${esc(fmtTime(w.lapor_tamat))}.`, idx > 0, idx === 0,
               idx === 0 ? `<button class="eslot-btn" type="button" data-stage="LAPOR" ${laporOpen ? "" : "disabled"}>📸 Lapor Diri + Selfie</button>${laporOpen ? "" : `<small>${hm < w.lapor_mula ? "Belum dibuka." : "Waktu lapor diri sudah tamat."}</small>`}` : "")}
-            ${stepHtml(2, "Gambar bertugas dalam reban", idx > 1 ? `Reban ${esc(slot.reban)} • ${esc(fmtTime(slot.masa_bertugas))}` : "Pilih reban yang diarahkan, ambil gambar semasa bertugas.", idx > 1, idx === 1,
-              idx === 1 ? `<select id="rebanSelect" class="eslot-input" style="margin-top:8px"><option value="">Pilih reban</option>${rebanOpts}</select><button class="eslot-btn" type="button" data-stage="BERTUGAS" ${habisOpen ? "" : "disabled"}>📸 Gambar Bertugas</button>` : "")}
+            ${stepHtml(2, reban ? "Gambar bertugas dalam reban" : "Gambar semasa bertugas", idx > 1 ? `${slot.reban ? `Reban ${esc(slot.reban)} • ` : ""}${esc(fmtTime(slot.masa_bertugas))}` : reban ? "Pilih reban yang diarahkan, ambil gambar semasa bertugas." : "Ambil gambar semasa membuat tugas.", idx > 1, idx === 1,
+              idx === 1 ? `${reban ? `<select id="rebanSelect" class="eslot-input" style="margin-top:8px"><option value="">Pilih reban</option>${rebanOpts}</select>` : ""}<button class="eslot-btn" type="button" data-stage="BERTUGAS" ${habisOpen ? "" : "disabled"}>📸 Gambar Bertugas</button>` : "")}
             ${stepHtml(3, "Gambar habis kerja", idx > 2 ? `Selesai ${esc(fmtTime(slot.masa_habis))}` : `Selepas kerja selesai (sebelum ${esc(fmtTime(w.habis_tamat))}).`, idx > 2, idx === 2,
               idx === 2 ? `<button class="eslot-btn" type="button" data-stage="HABIS" ${habisOpen ? "" : "disabled"}>📸 Gambar Habis Kerja</button>` : "")}
           </div>
@@ -397,11 +428,11 @@
       </div>` : `<div class="eslot-card eslot-ok"><h3>✅ Tiada hukuman slot aktif</h3><p class="eslot-muted">Anda tidak dikenakan hukuman slot buat masa ini.</p></div>`}
       ${today}
       ${upcoming.length ? `<div class="eslot-card"><h3>📅 Slot Akan Datang</h3>
-        <div class="eslot-rows">${upcoming.map((r) => `<div class="eslot-row"><div class="eslot-row-head"><strong>${esc(fmtDate(r.tarikh, true))}</strong>${badge(r.status)}</div><span class="eslot-muted">${esc(r.sebab)}</span></div>`).join("")}</div>
-        <p class="eslot-muted">Lapor diri di Unit Biosekuriti pada ${esc(fmtTime(w.lapor_mula))} – ${esc(fmtTime(w.lapor_tamat))}. Tidak lapor = tidak hadir dan slot ganti ditambah automatik.</p></div>` : ""}
+        <div class="eslot-rows">${upcoming.map((r) => `<div class="eslot-row"><div class="eslot-row-head"><strong>${esc(fmtDate(r.tarikh, true))}</strong>${badge(r.status)}</div><strong>${esc(tugasOf(r))}</strong><span class="eslot-muted">Lapor di ${tempatLapor(r)} • ${esc(r.sebab)}</span></div>`).join("")}</div>
+        <p class="eslot-muted">Lapor diri pada ${esc(fmtTime(w.lapor_mula))} – ${esc(fmtTime(w.lapor_tamat))}. Tidak lapor = tidak hadir dan slot ganti ditambah automatik.</p></div>` : ""}
       ${(st.sejarah || []).length ? `<div class="eslot-card"><h3>🗂️ Sejarah</h3><div class="eslot-scroll"><table class="eslot-table">
-        <thead><tr><th>Tarikh</th><th>Status</th><th>Reban</th><th>Lapor / Habis</th></tr></thead>
-        <tbody>${st.sejarah.map((r) => `<tr><td>${esc(fmtDate(r.tarikh))}</td><td>${badge(r.status)}</td><td>${esc(r.reban || "-")}</td><td>${esc(fmtTime(r.masa_lapor))} / ${esc(fmtTime(r.masa_habis))}</td></tr>`).join("")}</tbody>
+        <thead><tr><th>Tarikh</th><th>Status</th><th>Tugas</th><th>Lapor / Habis</th></tr></thead>
+        <tbody>${st.sejarah.map((r) => `<tr><td>${esc(fmtDate(r.tarikh))}</td><td>${badge(r.status)}</td><td>${esc(tugasOf(r))}${r.reban ? ` (${esc(r.reban)})` : ""}</td><td>${esc(fmtTime(r.masa_lapor))} / ${esc(fmtTime(r.masa_habis))}</td></tr>`).join("")}</tbody>
       </table></div></div>` : ""}
       <button class="secondary-action" type="button" id="refreshStudent">Refresh</button>`;
     panel.querySelectorAll("[data-stage]").forEach((b) => b.addEventListener("click", () => startStage(b.dataset.stage)));
@@ -434,7 +465,8 @@
   function startStage(stage) {
     if (state.busy) return;
     let reban = "";
-    if (stage === "BERTUGAS") {
+    const slot = (state.status || {}).slot_hari_ini;
+    if (stage === "BERTUGAS" && isReban(slot)) {
       reban = ($("rebanSelect") || {}).value || "";
       if (!reban) { popup(false, "Sila pilih nombor reban dahulu.", "Pilih Reban"); return; }
     }
@@ -454,7 +486,7 @@
       loading("Mendapatkan lokasi GPS...", "Tunggu sebentar. Pastikan Location dihidupkan.", "📍");
       const gps = await getGps();
       if (gps.accuracy > MAX_ACCURACY_M) throw new Error(`Isyarat GPS lemah (ketepatan ${Math.round(gps.accuracy)} m). Sila ke kawasan terbuka dan cuba lagi.`);
-      if (stage === "LAPOR") {
+      if (stage === "LAPOR" && isReban((state.status || {}).slot_hari_ini)) {
         const jarak = distanceM(gps, BIOSEKURITI);
         if (jarak > RADIUS_M) throw new Error(`Anda berada kira-kira ${jarak} m dari Unit Biosekuriti. Lapor diri hanya dibenarkan dalam ${RADIUS_M} m.`);
       }
@@ -550,15 +582,24 @@
     if (isPast && (open || r.status === "TIDAK_LENGKAP")) acts.push(`<button class="eslot-mini green" type="button" data-act="SELESAI" data-id="${esc(r.slot_id)}">Tanda selesai</button>`);
     if (isPast && (open || r.status === "TIDAK_LENGKAP")) acts.push(`<button class="eslot-mini red" type="button" data-act="TIDAK_HADIR" data-id="${esc(r.slot_id)}">Tidak hadir</button>`);
     if (can && !r.slot_ganti_id && (r.status === "TIDAK_LENGKAP")) acts.push(`<button class="eslot-mini" type="button" data-act="GANTI" data-id="${esc(r.slot_id)}">+ Slot ganti</button>`);
+    if (["DIJADUALKAN", "LAPOR_DIRI"].indexOf(r.status) !== -1) {
+      if (state.tukar === r.slot_id) {
+        acts.push(`<select class="eslot-input" data-tukar-select aria-label="Pilih tugas baharu">${tugasOptions(tugasOf(r))}</select>
+          <button class="eslot-mini green" type="button" data-tukar-simpan="${esc(r.slot_id)}">Simpan tugas</button>
+          <button class="eslot-mini" type="button" data-tukar="">Tutup</button>`);
+        return slotRowHtml(r, acts);
+      }
+      acts.push(`<button class="eslot-mini" type="button" data-tukar="${esc(r.slot_id)}">Tukar tugas</button>`);
+    }
     if (can && r.status !== "SELESAI" && r.status !== "DIBATALKAN") acts.push(`<button class="eslot-mini" type="button" data-act="BATAL" data-id="${esc(r.slot_id)}">Batal</button>`);
     return slotRowHtml(r, acts);
   }
 
   function slotRowHtml(r, acts) {
     return `<div class="eslot-row">
-      <div class="eslot-row-head"><div><strong>${esc(r.nama)}</strong> <span class="eslot-muted">${esc(r.kelas)}</span><br><span class="eslot-muted">${esc(fmtDate(r.tarikh, true))}${r.reban ? ` • Reban ${esc(r.reban)}` : ""}</span></div>${badge(r.status)}</div>
+      <div class="eslot-row-head"><div><strong>${esc(r.nama)}</strong> <span class="eslot-muted">${esc(r.kelas)}</span><br><span class="eslot-muted">${esc(fmtDate(r.tarikh, true))}</span><br><strong>${isReban(r) ? "🐔" : "🧹"} ${esc(tugasOf(r))}${r.reban ? ` • Reban ${esc(r.reban)}` : ""}</strong></div>${badge(r.status)}</div>
       <div class="eslot-times">
-        <div><b>Lapor Biosekuriti</b>${esc(fmtTime(r.masa_lapor))}${mapA(r.peta_lapor)}</div>
+        <div><b>Lapor diri</b>${esc(fmtTime(r.masa_lapor))}${mapA(r.peta_lapor)}</div>
         <div><b>Bertugas</b>${esc(fmtTime(r.masa_bertugas))}${mapA(r.peta_bertugas)}</div>
         <div><b>Habis kerja</b>${esc(fmtTime(r.masa_habis))}${mapA(r.peta_habis)}</div>
       </div>
@@ -569,7 +610,27 @@
 
   function bindActs(panel) {
     panel.querySelectorAll("[data-act]").forEach((b) => b.addEventListener("click", () => slotAction(b.dataset.act, b.dataset.id, b)));
+    panel.querySelectorAll("[data-tukar]").forEach((b) => b.addEventListener("click", () => { state.tukar = b.dataset.tukar; paintStaff(); }));
+    panel.querySelectorAll("[data-tukar-simpan]").forEach((b) => b.addEventListener("click", () => simpanTugas(b.dataset.tukarSimpan, b)));
     panel.querySelectorAll("[data-refresh]").forEach((b) => b.addEventListener("click", () => { loadDash(); loadPengumuman(); }));
+  }
+
+  async function simpanTugas(slotId, button) {
+    const tugas = await bacaTugas(button.parentElement.querySelector("[data-tukar-select]").value);
+    if (!tugas) return popup(false, "Tulis tugas sekurang-kurangnya 3 aksara.", "Tugas");
+    button.disabled = true;
+    loading("Menukar tugas...", "", "🔄");
+    try {
+      await apiPost("updateHukumanSlot", Object.assign(creds(), { slot_id: slotId, tindakan: "TUKAR_TUGAS", tugas }));
+      stopLoading();
+      state.tukar = "";
+      popup(true, `Tugas ditukar kepada: ${tugas}`, "Tugas Ditukar");
+    } catch (error) {
+      stopLoading();
+      popup(false, error.message, "Gagal");
+    }
+    await loadDash();
+    loadPengumuman();
   }
 
   function paintDashboard(panel, d) {
@@ -627,10 +688,36 @@
         <label for="tetapSearch">Pilih pelatih <span class="eslot-muted" id="tetapCount">(${state.selected.size} dipilih)</span></label>
         <input id="tetapSearch" type="search" class="eslot-input" placeholder="Cari nama / kelas" value="${esc(q)}">
         <div class="eslot-pick" id="tetapPick"></div>
+        <label for="tetapTugas">Tugas hukuman</label>
+        <select id="tetapTugas" class="eslot-input">${tugasOptions(state.tugasUtama)}</select>
+        <p class="eslot-muted" id="tetapTugasNota"></p>
+        <div id="tetapTugasPelatih"></div>
         <label for="tetapSebab">Sebab hukuman</label>
         <textarea id="tetapSebab" rows="2" maxlength="300" placeholder="Contoh: Ponteng kelas / melanggar peraturan asrama" required>${esc(keptSebab)}</textarea>
         <button class="primary-action" type="submit">Tetapkan Hukuman Slot</button>
       </form>`;
+    // Tugas berbeza untuk pelatih tertentu; kosong = ikut tugas utama.
+    const paintTugas = () => {
+      $("tetapTugasNota").textContent = state.tugasUtama === TUGAS_REBAN
+        ? "Lapor diri di Unit Biosekuriti, kemudian pilih nombor reban."
+        : "Lapor diri di tempat tugas, di dalam kawasan ITU. Tiada nombor reban.";
+      const ids = Array.from(state.selected);
+      $("tetapTugasPelatih").innerHTML = ids.length > 1 ? `<label>Tugas berbeza untuk pelatih tertentu (jika perlu)</label>
+        <div class="eslot-pick">${ids.map((id) => `<div class="eslot-tugas-row"><span>${esc((d.pelajar.find((p) => p.student_id === id) || {}).nama || id)}</span>
+          <select class="eslot-input" data-tugas-sid="${esc(id)}" aria-label="Tugas pelatih">${tugasOptions(state.tugasPelatih[id] || "", "Ikut tugas utama")}</select></div>`).join("")}</div>` : "";
+      $("tetapTugasPelatih").querySelectorAll("[data-tugas-sid]").forEach((s) => s.addEventListener("change", async () => {
+        const tugas = await bacaTugas(s.value);
+        if (tugas) state.tugasPelatih[s.dataset.tugasSid] = tugas;
+        else if (tugas === "") delete state.tugasPelatih[s.dataset.tugasSid];
+        paintTugas();
+      }));
+    };
+    $("tetapTugas").addEventListener("change", async () => {
+      const tugas = await bacaTugas($("tetapTugas").value);
+      if (tugas) state.tugasUtama = tugas;
+      $("tetapTugas").innerHTML = tugasOptions(state.tugasUtama);
+      paintTugas();
+    });
     const paintPick = () => {
       const term = $("tetapSearch").value.trim().toLowerCase();
       const rows = d.pelajar.filter((p) => !term || `${p.nama} ${p.kelas}`.toLowerCase().includes(term));
@@ -638,9 +725,11 @@
       $("tetapPick").querySelectorAll("[data-sid]").forEach((c) => c.addEventListener("change", () => {
         if (c.checked) state.selected.add(c.dataset.sid); else state.selected.delete(c.dataset.sid);
         $("tetapCount").textContent = `(${state.selected.size} dipilih)`;
+        paintTugas();
       }));
     };
     paintPick();
+    paintTugas();
     $("tetapSearch").addEventListener("input", paintPick);
     $("tetapForm").addEventListener("submit", submitTetap);
   }
@@ -654,7 +743,10 @@
     if (!tarikh.length) return popup(false, "Pilih sekurang-kurangnya satu tarikh.", "Tarikh");
     if (!ids.length) return popup(false, "Pilih sekurang-kurangnya seorang pelatih.", "Pelatih");
     if (sebab.length < 3) return popup(false, "Sebab hukuman wajib diisi.", "Sebab");
-    const names = ids.map((id) => (state.dash.pelajar.find((p) => p.student_id === id) || {}).nama || id);
+    const tugas = state.tugasUtama;
+    const tugas_pelatih = {};
+    if (ids.length > 1) ids.forEach((id) => { if (state.tugasPelatih[id]) tugas_pelatih[id] = state.tugasPelatih[id]; });
+    const names = ids.map((id) => `${(state.dash.pelajar.find((p) => p.student_id === id) || {}).nama || id} — ${tugas_pelatih[id] || tugas}`);
     const ok = window.ituConfirm
       ? await window.ituConfirm(`Tetapkan hukuman slot untuk ${ids.length} pelatih pada ${tarikh.map((t) => fmtDate(t, true)).join(", ")}?\n\n${names.join("\n")}`, { title: "Sahkan Hukuman Slot", okText: "Tetapkan", tone: "red" })
       : window.confirm("Tetapkan hukuman slot?");
@@ -663,9 +755,11 @@
     button.disabled = true;
     loading("Menyimpan hukuman slot...", "", "📋");
     try {
-      const res = await apiPost("createHukumanSlot", Object.assign(creds(), { student_ids: ids, tarikh, sebab }));
+      const res = await apiPost("createHukumanSlot", Object.assign(creds(), { student_ids: ids, tarikh, sebab, tugas, tugas_pelatih }));
       stopLoading();
       state.selected.clear();
+      state.tugasUtama = TUGAS_REBAN;
+      state.tugasPelatih = {};
       form.reset();
       popup(true, `${res.created.length} slot ditetapkan.${res.skipped.length ? `\n${res.skipped.length} dilangkau (sudah ada slot / tidak aktif).` : ""}`, "Hukuman Ditetapkan");
       await loadDash();
@@ -752,7 +846,7 @@
           return rows.length ? `<b>${esc(fmtDate(d, true))}:</b> ${rows.map((r) => `${esc(r.nama)} (${esc(r.kelas)})`).join(", ")}` : "";
         }).filter(Boolean)
         : [`Tiada pelatih dikenakan hukuman slot hujung minggu ini (${esc(fmtDate(wk[0]))} – ${esc(fmtDate(wk[1]))}).`];
-      if (list.length) parts.push("Lapor diri di Unit Biosekuriti 6:00 pg – 12:00 tgh melalui eSlot");
+      if (list.length) parts.push("Lapor diri 6:00 pg – 12:00 tgh melalui eSlot");
       const track = $("publicTickerTrack");
       track.innerHTML = parts.join('<span class="sep">•</span>');
       const len = track.textContent.length;

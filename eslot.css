@@ -69,6 +69,8 @@ html body:has(#accessScreen:not(.hidden)) .eslot-footer{color:rgba(255,255,255,.
 .eslot-pick label:hover{background:#f4f7fa}
 .eslot-pick input{width:18px;height:18px;accent-color:#152e40}
 .eslot-pick .tag{margin-left:auto}
+.eslot-tugas-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px}
+.eslot-tugas-row span{flex:1 1 180px}.eslot-tugas-row select{flex:1 1 200px;width:auto}
 .eslot-filter{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
 .eslot-filter button{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer;font-size:.82rem;color:#152e40}
 .eslot-filter button.active{background:#152e40;color:#ceff52;border-color:#152e40}

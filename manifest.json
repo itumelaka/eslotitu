@@ -1,7 +1,7 @@
 {
   "name": "eSlot ITU - Hukuman Slot SKM OLP",
   "short_name": "eSlot",
-  "description": "Pemantauan hukuman slot reban pelatih SKM OLP Institut Teknologi Unggas",
+  "description": "Pemantauan hukuman slot pelatih SKM OLP Institut Teknologi Unggas",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
