@@ -22,6 +22,11 @@ Nota: Batal slot asal tidak membatalkan slot gantinya; batalkan slot ganti secar
 - Ikon PWA "eS" (navy). Header hijau + oren dengan logo veterinar, TVET dan Jata kekal asal.
 - Ticker dipaksa bergerak walaupun OS set *reduce motion*.
 
+## Versi 1.1.1 (30 Dis 2026)
+- Label login "Staf & HEP" ditukar kepada *Pantau kehadiran hukuman slot* (tetapan slot kekal Admin sahaja).
+- Teks input login nampak walaupun Chrome autofill. Semua popup/animasi 3D dipaksa di tengah skrin.
+- Frontend `eslot.css?v=7`, cache `eslot-cache-v10`. Tiada perubahan GAS.
+
 ## Versi 1.1.0 (23 Dis 2026)
 - HEP/Admin tentukan tugas hukuman setiap pelatih. Perlukan GAS production **Version 30**. Frontend `eslot.js?v=6`, `eslot.css?v=6`, cache `eslot-cache-v9`.
 
