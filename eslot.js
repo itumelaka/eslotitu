@@ -90,6 +90,7 @@
   // Rekod daripada pelayan lama tiada medan tugas = reban.
   function tugasOf(r) { return (r && r.tugas) || TUGAS_REBAN; }
   function isSekat(r) { return Boolean(r && r.jenis === "SEKAT_OUTING"); }
+  function badgeOf(r) { return isSekat(r) && r.status === "DIJADUALKAN" ? `<span class="eslot-badge SEKAT">Disekat</span>` : badge(r.status); }
   function julatOf(d) { return (d && d.julat_papar && d.julat_papar.length) ? d.julat_papar : ((d && d.hujung_minggu) || []); }
   function jenisLabel(r) { return isSekat(r) ? "🚫 Sekat outing" : `${isReban(r) ? "🐔" : "🧹"} ${esc(tugasOf(r))}${r && r.reban ? ` • Reban ${esc(r.reban)}` : ""}`; }
   function isReban(r) { return !r || r.tugas_reban !== false; }
@@ -440,7 +441,7 @@
         <p class="eslot-muted">Lapor diri pada ${esc(fmtTime(w.lapor_mula))} – ${esc(fmtTime(w.lapor_tamat))}. Tidak lapor = tidak hadir dan slot ganti ditambah automatik.</p></div>` : ""}
       ${(st.sejarah || []).length ? `<div class="eslot-card"><h3>🗂️ Sejarah</h3><div class="eslot-scroll"><table class="eslot-table">
         <thead><tr><th>Tarikh</th><th>Status</th><th>Tugas</th><th>Lapor / Habis</th></tr></thead>
-        <tbody>${st.sejarah.map((r) => `<tr><td>${esc(fmtDate(r.tarikh))}</td><td>${badge(r.status)}</td><td>${esc(tugasOf(r))}${r.reban ? ` (${esc(r.reban)})` : ""}</td><td>${esc(fmtTime(r.masa_lapor))} / ${esc(fmtTime(r.masa_habis))}</td></tr>`).join("")}</tbody>
+        <tbody>${st.sejarah.map((r) => `<tr><td>${esc(fmtDate(r.tarikh))}</td><td>${badgeOf(r)}</td><td>${isSekat(r) ? "🚫 Sekat outing" : `${esc(tugasOf(r))}${r.reban ? ` (${esc(r.reban)})` : ""}`}</td><td>${esc(fmtTime(r.masa_lapor))} / ${esc(fmtTime(r.masa_habis))}</td></tr>`).join("")}</tbody>
       </table></div></div>` : ""}
       <button class="secondary-action" type="button" id="refreshStudent">Refresh</button>`;
     panel.querySelectorAll("[data-stage]").forEach((b) => b.addEventListener("click", () => startStage(b.dataset.stage)));
@@ -609,7 +610,7 @@
 
   function slotRowHtml(r, acts) {
     return `<div class="eslot-row">
-      <div class="eslot-row-head"><div><strong>${esc(r.nama)}</strong> <span class="eslot-muted">${esc(r.kelas)}</span><br><span class="eslot-muted">${esc(fmtDate(r.tarikh, true))}</span><br><strong>${jenisLabel(r)}</strong></div>${isSekat(r) && r.status === "DIJADUALKAN" ? `<span class="eslot-badge SEKAT">Disekat</span>` : badge(r.status)}</div>
+      <div class="eslot-row-head"><div><strong>${esc(r.nama)}</strong> <span class="eslot-muted">${esc(r.kelas)}</span><br><span class="eslot-muted">${esc(fmtDate(r.tarikh, true))}</span><br><strong>${jenisLabel(r)}</strong></div>${badgeOf(r)}</div>
       ${isSekat(r) ? `<p class="eslot-muted" style="margin:6px 0">Tiada tugas. Outing disekat pada tarikh ini (kecuali Kecemasan / Cuti Semester).</p>` : `<div class="eslot-times">
         <div><b>Lapor diri</b>${esc(fmtTime(r.masa_lapor))}${mapA(r.peta_lapor)}</div>
         <div><b>Bertugas</b>${esc(fmtTime(r.masa_bertugas))}${mapA(r.peta_bertugas)}</div>
