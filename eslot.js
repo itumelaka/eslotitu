@@ -37,6 +37,11 @@
     tugasPelatih: {},
     tukar: "",
     dashFilter: "minggu",
+    calMonth: "",
+    calMode: "BERTUGAS",
+    tarikhJenis: {},
+    tanpaSekat: new Set(),
+    tanpaBertugas: new Set(),
     histFilter: "",
     pelatihFilter: "aktif",
     busy: false
@@ -84,6 +89,9 @@
 
   // Rekod daripada pelayan lama tiada medan tugas = reban.
   function tugasOf(r) { return (r && r.tugas) || TUGAS_REBAN; }
+  function isSekat(r) { return Boolean(r && r.jenis === "SEKAT_OUTING"); }
+  function julatOf(d) { return (d && d.julat_papar && d.julat_papar.length) ? d.julat_papar : ((d && d.hujung_minggu) || []); }
+  function jenisLabel(r) { return isSekat(r) ? "🚫 Sekat outing" : `${isReban(r) ? "🐔" : "🧹"} ${esc(tugasOf(r))}${r && r.reban ? ` • Reban ${esc(r.reban)}` : ""}`; }
   function isReban(r) { return !r || r.tugas_reban !== false; }
   function tempatLapor(r) { return isReban(r) ? "Unit Biosekuriti" : "tempat tugas"; }
 
@@ -345,15 +353,15 @@
     const data = state.pengumuman;
     if (!state.session || !data || data.error) { box.hidden = true; return; }
     const list = data.senarai || [];
-    const wk = data.hujung_minggu || [];
-    const byDate = wk.map((d) => ({ d, rows: list.filter((r) => r.tarikh === d) }));
+    const wk = julatOf(data);
+    const byDate = wk.map((d) => ({ d, rows: list.filter((r) => r.tarikh === d) })).filter((g) => g.rows.length);
     box.hidden = false;
     box.innerHTML = `
-      <h3>📢 Pengumuman Hukuman Slot — ${esc(fmtDate(wk[0]))} &amp; ${esc(fmtDate(wk[1]))}</h3>
-      ${list.length ? byDate.map((g) => `
+      <h3>📢 Pengumuman Hukuman — ${esc(fmtDate(wk[0]))} hingga ${esc(fmtDate(wk[wk.length - 1]))}</h3>
+      ${byDate.length ? byDate.map((g) => `
         <p class="eslot-muted"><strong>${esc(fmtDate(g.d, true))}</strong> — ${g.rows.length} pelatih</p>
-        ${g.rows.length ? `<ol>${g.rows.map((r) => `<li>${esc(r.nama)} <span class="eslot-muted">(${esc(r.kelas)})</span> ${badge(r.status)} <span class="eslot-muted">${esc(tugasOf(r))}${r.reban ? ` • Reban ${esc(r.reban)}` : ""}</span></li>`).join("")}</ol>` : ""}
-      `).join("") : `<p class="eslot-empty">Tiada pelatih dikenakan hukuman slot hujung minggu ini.</p>`}
+        <ol>${g.rows.map((r) => `<li>${esc(r.nama)} <span class="eslot-muted">(${esc(r.kelas)})</span> ${isSekat(r) ? "" : badge(r.status)} <span class="eslot-muted">${jenisLabel(r)}</span></li>`).join("")}</ol>
+      `).join("") : `<p class="eslot-empty">Tiada pelatih dikenakan hukuman dalam tempoh ini.</p>`}
       <p class="eslot-muted">Lapor diri melalui eSlot ${esc(fmtTime((data.waktu || {}).lapor_mula))} – ${esc(fmtTime((data.waktu || {}).lapor_tamat))}.</p>`;
   }
 
@@ -413,7 +421,7 @@
         </div>`;
     }
     const upcoming = (st.slot_akan_datang || []).filter((r) => !slot || r.slot_id !== slot.slot_id);
-    const weekends = st.hujung_minggu_disekat || [];
+    const blocked = st.tarikh_disekat || [].concat(...(st.hujung_minggu_disekat || []));
     panel.innerHTML = `
       <div class="identity-panel" style="margin-bottom:14px">
         <span>Pelatih</span>
@@ -421,9 +429,9 @@
         <small>${esc(s.kelas || "")}</small>
       </div>
       ${st.sedang_hukuman ? `<div class="eslot-card eslot-warn">
-        <h3>⚠️ Anda sedang menjalani hukuman slot</h3>
-        <p class="eslot-muted">Outing (kecuali Kecemasan / Cuti Semester) <strong>disekat</strong> dalam eOuting pada hujung minggu:</p>
-        <p><strong>${weekends.map((p) => `${esc(fmtDate(p[0]))} – ${esc(fmtDate(p[1]))}`).join("<br>")}</strong></p>
+        <h3>⚠️ Anda sedang menjalani hukuman</h3>
+        <p class="eslot-muted">Outing (kecuali Kecemasan / Cuti Semester) <strong>disekat</strong> dalam eOuting pada:</p>
+        <p><strong>${blocked.map((k) => esc(fmtDate(k, true))).join("<br>")}</strong></p>
         <p class="eslot-muted">Baki slot: <strong>${st.baki}</strong> • Selesai: ${st.selesai} • Tidak hadir: ${st.tidak_hadir}</p>
       </div>` : `<div class="eslot-card eslot-ok"><h3>✅ Tiada hukuman slot aktif</h3><p class="eslot-muted">Anda tidak dikenakan hukuman slot buat masa ini.</p></div>`}
       ${today}
@@ -579,6 +587,10 @@
     const open = ["DIJADUALKAN", "LAPOR_DIRI", "BERTUGAS"].indexOf(r.status) !== -1;
     const acts = [];
     if (!can) return slotRowHtml(r, acts);
+    if (isSekat(r)) {
+      if (r.status !== "SELESAI" && r.status !== "DIBATALKAN") acts.push(`<button class="eslot-mini" type="button" data-act="BATAL" data-id="${esc(r.slot_id)}">Batal</button>`);
+      return slotRowHtml(r, acts);
+    }
     if (isPast && (open || r.status === "TIDAK_LENGKAP")) acts.push(`<button class="eslot-mini green" type="button" data-act="SELESAI" data-id="${esc(r.slot_id)}">Tanda selesai</button>`);
     if (isPast && (open || r.status === "TIDAK_LENGKAP")) acts.push(`<button class="eslot-mini red" type="button" data-act="TIDAK_HADIR" data-id="${esc(r.slot_id)}">Tidak hadir</button>`);
     if (can && !r.slot_ganti_id && (r.status === "TIDAK_LENGKAP")) acts.push(`<button class="eslot-mini" type="button" data-act="GANTI" data-id="${esc(r.slot_id)}">+ Slot ganti</button>`);
@@ -597,12 +609,12 @@
 
   function slotRowHtml(r, acts) {
     return `<div class="eslot-row">
-      <div class="eslot-row-head"><div><strong>${esc(r.nama)}</strong> <span class="eslot-muted">${esc(r.kelas)}</span><br><span class="eslot-muted">${esc(fmtDate(r.tarikh, true))}</span><br><strong>${isReban(r) ? "🐔" : "🧹"} ${esc(tugasOf(r))}${r.reban ? ` • Reban ${esc(r.reban)}` : ""}</strong></div>${badge(r.status)}</div>
-      <div class="eslot-times">
+      <div class="eslot-row-head"><div><strong>${esc(r.nama)}</strong> <span class="eslot-muted">${esc(r.kelas)}</span><br><span class="eslot-muted">${esc(fmtDate(r.tarikh, true))}</span><br><strong>${jenisLabel(r)}</strong></div>${badge(r.status)}</div>
+      ${isSekat(r) ? `<p class="eslot-muted" style="margin:6px 0">Tiada tugas. Outing disekat pada tarikh ini (kecuali Kecemasan / Cuti Semester).</p>` : `<div class="eslot-times">
         <div><b>Lapor diri</b>${esc(fmtTime(r.masa_lapor))}${mapA(r.peta_lapor)}</div>
         <div><b>Bertugas</b>${esc(fmtTime(r.masa_bertugas))}${mapA(r.peta_bertugas)}</div>
         <div><b>Habis kerja</b>${esc(fmtTime(r.masa_habis))}${mapA(r.peta_habis)}</div>
-      </div>
+      </div>`}
       <span class="eslot-muted">Sebab: ${esc(r.sebab || "-")}${r.catatan ? ` • ${esc(r.catatan)}` : ""}${r.ganti_untuk ? " • 🔁 Slot ganti" : ""}</span>
       ${acts.length ? `<div class="acts">${acts.join("")}</div>` : ""}
     </div>`;
@@ -634,23 +646,27 @@
   }
 
   function paintDashboard(panel, d) {
-    const wk = d.hujung_minggu || [];
+    const wk = julatOf(d);
+    const last = wk[wk.length - 1];
     let rows = d.slots;
     if (state.dashFilter === "minggu") rows = rows.filter((r) => wk.indexOf(r.tarikh) !== -1);
     else if (state.dashFilter === "hari") rows = rows.filter((r) => r.tarikh === d.today);
-    else if (state.dashFilter === "akan") rows = rows.filter((r) => r.tarikh > wk[1]);
+    else if (state.dashFilter === "akan") rows = rows.filter((r) => r.tarikh > last);
     rows = rows.slice().sort((a, b) => a.tarikh.localeCompare(b.tarikh) || a.nama.localeCompare(b.nama));
-    const active = rows.filter((r) => r.status !== "DIBATALKAN");
+    const activeAll = rows.filter((r) => r.status !== "DIBATALKAN");
+    const active = activeAll.filter((r) => !isSekat(r));
+    const sekatCount = activeAll.length - active.length;
     const count = (st) => active.filter((r) => st.indexOf(r.status) !== -1).length;
     panel.innerHTML = `
       <div class="eslot-toolbar"><div><h2 style="margin:0;color:#152e40">Pemantauan Hukuman Slot</h2>
-        <p class="eslot-muted">Hujung minggu: ${esc(fmtDate(wk[0], true))} – ${esc(fmtDate(wk[1], true))} • kemas kini ${esc(fmtTime(d.generated_at))}</p></div>
+        <p class="eslot-muted">7 hari: ${esc(fmtDate(wk[0], true))} – ${esc(fmtDate(last, true))} • kemas kini ${esc(fmtTime(d.generated_at))}</p></div>
         <button class="secondary-action" type="button" data-refresh>Refresh</button></div>
       <div class="eslot-filter">
-        ${[["minggu", "Hujung minggu ini"], ["hari", "Hari ini"], ["akan", "Akan datang"]].map(([k, l]) => `<button type="button" data-filter="${k}" class="${state.dashFilter === k ? "active" : ""}">${l}</button>`).join("")}
+        ${[["minggu", "7 hari ini"], ["hari", "Hari ini"], ["akan", "Akan datang"]].map(([k, l]) => `<button type="button" data-filter="${k}" class="${state.dashFilter === k ? "active" : ""}">${l}</button>`).join("")}
       </div>
       <div class="eslot-kpis">
-        <div class="eslot-kpi"><span>Jumlah slot</span><strong>${active.length}</strong></div>
+        <div class="eslot-kpi"><span>Slot bertugas</span><strong>${active.length}</strong></div>
+        <div class="eslot-kpi"><span>Sekat outing</span><strong>${sekatCount}</strong></div>
         <div class="eslot-kpi amber"><span>Belum lapor</span><strong>${count(["DIJADUALKAN"])}</strong></div>
         <div class="eslot-kpi"><span>Lapor / bertugas</span><strong>${count(["LAPOR_DIRI", "BERTUGAS"])}</strong></div>
         <div class="eslot-kpi green"><span>Selesai</span><strong>${count(["SELESAI"])}</strong></div>
@@ -662,39 +678,86 @@
     bindActs(panel);
   }
 
-  function upcomingWeekendDates(n) {
-    const out = [];
-    let key = todayKey();
-    for (let i = 0; i < 70 && out.length < n * 2; i += 1) {
-      const day = new Date(`${key}T12:00:00`).getDay();
-      if (day === 6 || day === 0) out.push(key);
-      key = addDays(key, 1);
+  // ---------- kalendar bulanan (gaya kalendar kuda) ----------
+  function calendarHtml(d) {
+    const today = d.today || todayKey();
+    if (!state.calMonth) state.calMonth = today.slice(0, 7);
+    const [y, m] = state.calMonth.split("-").map(Number);
+    const first = new Date(y, m - 1, 1);
+    const days = new Date(y, m, 0).getDate();
+    const lead = (first.getDay() + 6) % 7; // Isnin dahulu
+    const taken = {};
+    (d.slots || []).forEach((r) => { if (r.status !== "DIBATALKAN") taken[r.tarikh] = (taken[r.tarikh] || 0) + 1; });
+    const cells = [];
+    for (let i = 0; i < lead; i += 1) cells.push(`<span class="eslot-cal-blank"></span>`);
+    for (let n = 1; n <= days; n += 1) {
+      const key = `${y}-${String(m).padStart(2, "0")}-${String(n).padStart(2, "0")}`;
+      const dow = new Date(y, m - 1, n).getDay();
+      const jenis = state.tarikhJenis[key] || "";
+      const past = key < today;
+      const cls = ["eslot-cal-day", dow === 0 || dow === 6 ? "wk" : "", past ? "past" : "", key === today ? "today" : "",
+        jenis === "BERTUGAS" ? "on-bertugas" : "", jenis === "SEKAT_OUTING" ? "on-sekat" : ""].filter(Boolean).join(" ");
+      cells.push(`<button type="button" class="${cls}" data-cal="${key}" ${past ? "disabled" : ""} aria-pressed="${jenis ? "true" : "false"}" aria-label="${esc(fmtDate(key, true))}${jenis ? (jenis === "SEKAT_OUTING" ? ", sekat outing" : ", slot bertugas") : ""}">
+        <b>${n}</b>${jenis ? `<i>${jenis === "SEKAT_OUTING" ? "🚫" : "🐔"}</i>` : ""}${taken[key] ? `<em title="${taken[key]} rekod sedia ada"></em>` : ""}</button>`);
     }
-    return out;
+    const thisMonth = today.slice(0, 7);
+    const chosen = Object.keys(state.tarikhJenis).sort();
+    return `<div class="eslot-cal">
+      <div class="eslot-cal-mode" role="group" aria-label="Jenis hukuman untuk tarikh yang ditekan">
+        <button type="button" data-calmode="BERTUGAS" class="${state.calMode === "BERTUGAS" ? "active" : ""}">🐔 Slot bertugas</button>
+        <button type="button" data-calmode="SEKAT_OUTING" class="${state.calMode === "SEKAT_OUTING" ? "active sekat" : ""}">🚫 Sekat outing</button>
+      </div>
+      <div class="eslot-cal-head">
+        <button type="button" data-calnav="-1" ${state.calMonth <= thisMonth ? "disabled" : ""} aria-label="Bulan sebelum">‹</button>
+        <strong>${BULAN[m - 1]} ${y}</strong>
+        <button type="button" data-calnav="1" aria-label="Bulan seterusnya">›</button>
+      </div>
+      <div class="eslot-cal-grid">${["Isn", "Sel", "Rab", "Kha", "Jum", "Sab", "Ahd"].map((h, i) => `<span class="eslot-cal-dow${i > 4 ? " wk" : ""}">${h}</span>`).join("")}${cells.join("")}</div>
+      <p class="eslot-muted eslot-cal-legend">Pilih jenis di atas, kemudian tekan tarikh. Tekan sekali lagi untuk buang. 🐔 slot bertugas • 🚫 sekat outing • titik = sudah ada rekod.</p>
+      <p class="eslot-cal-sum">${chosen.length ? `<strong>${chosen.length} tarikh dipilih:</strong> ${chosen.map((k) => `${state.tarikhJenis[k] === "SEKAT_OUTING" ? "🚫" : "🐔"} ${esc(fmtDate(k, true))}`).join(", ")}` : `<span class="eslot-muted">Belum pilih tarikh.</span>`}</p>
+    </div>`;
+  }
+
+  function bindCalendar(panel, d) {
+    const repaint = () => { panel.querySelector("#tetapCal").innerHTML = calendarHtml(d); bindCalendar(panel, d); if (panel._paintJenis) panel._paintJenis(); };
+    panel.querySelectorAll("[data-calmode]").forEach((b) => b.addEventListener("click", () => { state.calMode = b.dataset.calmode; repaint(); }));
+    panel.querySelectorAll("[data-calnav]").forEach((b) => b.addEventListener("click", () => {
+      const [y, m] = state.calMonth.split("-").map(Number);
+      const dt = new Date(y, m - 1 + Number(b.dataset.calnav), 1);
+      state.calMonth = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}`;
+      repaint();
+    }));
+    panel.querySelectorAll("[data-cal]").forEach((b) => b.addEventListener("click", () => {
+      const k = b.dataset.cal;
+      if (state.tarikhJenis[k] === state.calMode) delete state.tarikhJenis[k];
+      else state.tarikhJenis[k] = state.calMode;
+      repaint();
+    }));
   }
 
   function paintTetap(panel, d) {
     if (!d.staf.boleh_tetapkan) { panel.innerHTML = `<div class="eslot-card"><p>Hanya HEP atau Admin boleh menetapkan hukuman slot. Warden boleh memantau dashboard sahaja.</p></div>`; return; }
-    const dates = upcomingWeekendDates(8);
     const q = (panel.querySelector("#tetapSearch") || {}).value || "";
-    const keptDates = Array.from(panel.querySelectorAll("[data-date]:checked")).map((c) => c.value);
     const keptSebab = (panel.querySelector("#tetapSebab") || {}).value || "";
     panel.innerHTML = `
       <form class="form-card" id="tetapForm">
-        <h2 style="margin:0;color:#152e40">Tetapkan Hukuman Slot</h2>
-        <p class="eslot-muted">Satu tarikh = satu slot. Pelatih akan disekat outing dalam eOuting pada hujung minggu slot dan nama mereka keluar dalam pengumuman eSlot.</p>
-        <label>Pilih tarikh (Sabtu / Ahad)</label>
-        <div class="eslot-dates">${dates.map((k) => `<label class="eslot-chip"><input type="checkbox" data-date value="${k}" ${keptDates.indexOf(k) !== -1 ? "checked" : ""}>${esc(fmtDate(k, true))}</label>`).join("")}</div>
+        <h2 style="margin:0;color:#152e40">Tetapkan Hukuman</h2>
+        <p class="eslot-muted">Satu tarikh = satu rekod. Pelatih disekat outing dalam eOuting pada tarikh hukuman (kecuali Kecemasan / Cuti Semester) dan nama mereka keluar dalam pengumuman eSlot.</p>
+        <label>Pilih tarikh</label>
+        <div id="tetapCal">${calendarHtml(d)}</div>
         <label for="tetapSearch">Pilih pelatih <span class="eslot-muted" id="tetapCount">(${state.selected.size} dipilih)</span></label>
         <input id="tetapSearch" type="search" class="eslot-input" placeholder="Cari nama / kelas" value="${esc(q)}">
         <div class="eslot-pick" id="tetapPick"></div>
-        <label for="tetapTugas">Tugas hukuman</label>
+        <div id="tetapJenis"></div>
+        <div id="tetapTugasBox">
+        <label for="tetapTugas">Tugas hukuman (slot bertugas)</label>
         <select id="tetapTugas" class="eslot-input">${tugasOptions(state.tugasUtama)}</select>
         <p class="eslot-muted" id="tetapTugasNota"></p>
         <div id="tetapTugasPelatih"></div>
+        </div>
         <label for="tetapSebab">Sebab hukuman</label>
         <textarea id="tetapSebab" rows="2" maxlength="300" placeholder="Contoh: Ponteng kelas / melanggar peraturan asrama" required>${esc(keptSebab)}</textarea>
-        <button class="primary-action" type="submit">Tetapkan Hukuman Slot</button>
+        <button class="primary-action" type="submit">Tetapkan Hukuman</button>
       </form>`;
     // Tugas berbeza untuk pelatih tertentu; kosong = ikut tugas utama.
     const paintTugas = () => {
@@ -712,6 +775,22 @@
         paintTugas();
       }));
     };
+    // Kotak tick jenis hukuman setiap pelatih (hanya jika ada tarikh jenis itu).
+    const paintJenis = () => {
+      const vals = Object.values(state.tarikhJenis);
+      const adaB = vals.indexOf("BERTUGAS") !== -1;
+      const adaS = vals.indexOf("SEKAT_OUTING") !== -1;
+      $("tetapTugasBox").hidden = !adaB && vals.length > 0;
+      const ids = Array.from(state.selected);
+      $("tetapJenis").innerHTML = ids.length && adaB && adaS ? `<label>Jenis hukuman setiap pelatih</label>
+        <div class="eslot-pick">${ids.map((id) => `<div class="eslot-tugas-row"><span>${esc((d.pelajar.find((p) => p.student_id === id) || {}).nama || id)}</span>
+          <span class="eslot-jenis-ticks"><label><input type="checkbox" data-jb="${esc(id)}" ${state.tanpaBertugas.has(id) ? "" : "checked"}> 🐔 Slot bertugas</label>
+          <label><input type="checkbox" data-js="${esc(id)}" ${state.tanpaSekat.has(id) ? "" : "checked"}> 🚫 Sekat outing</label></span></div>`).join("")}</div>` : "";
+      $("tetapJenis").querySelectorAll("[data-jb]").forEach((c) => c.addEventListener("change", () => { if (c.checked) state.tanpaBertugas.delete(c.dataset.jb); else state.tanpaBertugas.add(c.dataset.jb); }));
+      $("tetapJenis").querySelectorAll("[data-js]").forEach((c) => c.addEventListener("change", () => { if (c.checked) state.tanpaSekat.delete(c.dataset.js); else state.tanpaSekat.add(c.dataset.js); }));
+    };
+    panel._paintJenis = paintJenis;
+    bindCalendar(panel, d);
     $("tetapTugas").addEventListener("change", async () => {
       const tugas = await bacaTugas($("tetapTugas").value);
       if (tugas) state.tugasUtama = tugas;
@@ -721,15 +800,17 @@
     const paintPick = () => {
       const term = $("tetapSearch").value.trim().toLowerCase();
       const rows = d.pelajar.filter((p) => !term || `${p.nama} ${p.kelas}`.toLowerCase().includes(term));
-      $("tetapPick").innerHTML = rows.length ? rows.map((p) => `<label><input type="checkbox" data-sid="${esc(p.student_id)}" ${state.selected.has(p.student_id) ? "checked" : ""}><span>${esc(p.nama)} <span class="eslot-muted">${esc(p.kelas)}</span></span>${p.sedang_hukuman ? `<span class="tag eslot-badge TIDAK_HADIR">baki ${p.baki}</span>` : ""}</label>`).join("") : `<p class="eslot-empty">Tiada padanan.</p>`;
+      $("tetapPick").innerHTML = rows.length ? rows.map((p) => `<label><input type="checkbox" data-sid="${esc(p.student_id)}" ${state.selected.has(p.student_id) ? "checked" : ""}><span>${esc(p.nama)} <span class="eslot-muted">${esc(p.kelas)}</span></span>${p.sedang_hukuman ? `<span class="tag eslot-badge TIDAK_HADIR">${p.baki ? `baki ${p.baki}` : "disekat"}</span>` : ""}</label>`).join("") : `<p class="eslot-empty">Tiada padanan.</p>`;
       $("tetapPick").querySelectorAll("[data-sid]").forEach((c) => c.addEventListener("change", () => {
         if (c.checked) state.selected.add(c.dataset.sid); else state.selected.delete(c.dataset.sid);
         $("tetapCount").textContent = `(${state.selected.size} dipilih)`;
         paintTugas();
+        paintJenis();
       }));
     };
     paintPick();
     paintTugas();
+    paintJenis();
     $("tetapSearch").addEventListener("input", paintPick);
     $("tetapForm").addEventListener("submit", submitTetap);
   }
@@ -737,7 +818,8 @@
   async function submitTetap(e) {
     e.preventDefault();
     const form = e.target;
-    const tarikh = Array.from(form.querySelectorAll("[data-date]:checked")).map((c) => c.value);
+    const jenis_tarikh = Object.assign({}, state.tarikhJenis);
+    const tarikh = Object.keys(jenis_tarikh).sort();
     const sebab = $("tetapSebab").value.trim();
     const ids = Array.from(state.selected);
     if (!tarikh.length) return popup(false, "Pilih sekurang-kurangnya satu tarikh.", "Tarikh");
@@ -746,22 +828,37 @@
     const tugas = state.tugasUtama;
     const tugas_pelatih = {};
     if (ids.length > 1) ids.forEach((id) => { if (state.tugasPelatih[id]) tugas_pelatih[id] = state.tugasPelatih[id]; });
-    const names = ids.map((id) => `${(state.dash.pelajar.find((p) => p.student_id === id) || {}).nama || id} — ${tugas_pelatih[id] || tugas}`);
+    const tB = tarikh.filter((t) => jenis_tarikh[t] !== "SEKAT_OUTING");
+    const tS = tarikh.filter((t) => jenis_tarikh[t] === "SEKAT_OUTING");
+    const both = tB.length && tS.length;
+    const tanpa_sekat = both ? ids.filter((id) => state.tanpaSekat.has(id)) : [];
+    const tanpa_bertugas = both ? ids.filter((id) => state.tanpaBertugas.has(id)) : [];
+    const kosong = ids.filter((id) => tanpa_sekat.indexOf(id) !== -1 && tanpa_bertugas.indexOf(id) !== -1);
+    if (kosong.length) return popup(false, "Setiap pelatih perlu sekurang-kurangnya satu jenis hukuman.", "Jenis Hukuman");
+    const names = ids.map((id) => {
+      const nm = (state.dash.pelajar.find((p) => p.student_id === id) || {}).nama || id;
+      const j = [tB.length && tanpa_bertugas.indexOf(id) === -1 ? `🐔 ${tugas_pelatih[id] || tugas}` : "", tS.length && tanpa_sekat.indexOf(id) === -1 ? "🚫 sekat" : ""].filter(Boolean).join(" + ");
+      return `${nm} — ${j}`;
+    });
+    const ringkas = [tB.length ? `🐔 Slot bertugas: ${tB.map((t) => fmtDate(t, true)).join(", ")}` : "", tS.length ? `🚫 Sekat outing: ${tS.map((t) => fmtDate(t, true)).join(", ")}` : ""].filter(Boolean).join("\n");
     const ok = window.ituConfirm
-      ? await window.ituConfirm(`Tetapkan hukuman slot untuk ${ids.length} pelatih pada ${tarikh.map((t) => fmtDate(t, true)).join(", ")}?\n\n${names.join("\n")}`, { title: "Sahkan Hukuman Slot", okText: "Tetapkan", tone: "red" })
+      ? await window.ituConfirm(`Tetapkan hukuman untuk ${ids.length} pelatih?\n\n${ringkas}\n\n${names.join("\n")}`, { title: "Sahkan Hukuman", okText: "Tetapkan", tone: "red" })
       : window.confirm("Tetapkan hukuman slot?");
     if (!ok) return;
     const button = form.querySelector("button[type=submit]");
     button.disabled = true;
     loading("Menyimpan hukuman slot...", "", "📋");
     try {
-      const res = await apiPost("createHukumanSlot", Object.assign(creds(), { student_ids: ids, tarikh, sebab, tugas, tugas_pelatih }));
+      const res = await apiPost("createHukumanSlot", Object.assign(creds(), { student_ids: ids, tarikh, jenis_tarikh, tanpa_sekat, tanpa_bertugas, sebab, tugas, tugas_pelatih }));
       stopLoading();
       state.selected.clear();
       state.tugasUtama = TUGAS_REBAN;
       state.tugasPelatih = {};
+      state.tarikhJenis = {};
+      state.tanpaSekat.clear();
+      state.tanpaBertugas.clear();
       form.reset();
-      popup(true, `${res.created.length} slot ditetapkan.${res.skipped.length ? `\n${res.skipped.length} dilangkau (sudah ada slot / tidak aktif).` : ""}`, "Hukuman Ditetapkan");
+      popup(true, `${res.created.length} rekod hukuman ditetapkan.${res.skipped.length ? `\n${res.skipped.length} dilangkau (sudah ada slot / tidak aktif).` : ""}`, "Hukuman Ditetapkan");
       await loadDash();
       loadPengumuman();
     } catch (error) {
@@ -773,15 +870,15 @@
   }
 
   function paintPelatih(panel, d) {
-    let rows = d.pelajar.filter((p) => p.jumlah > 0);
+    let rows = d.pelajar.filter((p) => p.jumlah > 0 || p.sekat_akan_datang > 0);
     if (state.pelatihFilter === "aktif") rows = rows.filter((p) => p.sedang_hukuman);
     panel.innerHTML = `
       <div class="eslot-toolbar"><h2 style="margin:0;color:#152e40">Ringkasan Pelatih</h2><button class="secondary-action" type="button" data-refresh>Refresh</button></div>
       <div class="eslot-filter">${[["aktif", "Sedang hukuman"], ["semua", "Semua pernah dikenakan"]].map(([k, l]) => `<button type="button" data-pf="${k}" class="${state.pelatihFilter === k ? "active" : ""}">${l}</button>`).join("")}</div>
       <div class="eslot-card"><div class="eslot-scroll"><table class="eslot-table">
-        <thead><tr><th>Nama</th><th>Kelas</th><th>Baki</th><th>Selesai</th><th>Tidak hadir</th><th>Jumlah</th></tr></thead>
-        <tbody>${rows.length ? rows.map((p) => `<tr><td>${esc(p.nama)}${p.sedang_hukuman ? " ⚠️" : ""}</td><td>${esc(p.kelas)}</td><td><strong>${p.baki}</strong></td><td>${p.selesai}</td><td>${p.tidak_hadir + p.tidak_lengkap}</td><td>${p.jumlah}</td></tr>`).join("") : `<tr><td colspan="6" class="eslot-empty">Tiada rekod.</td></tr>`}</tbody>
-      </table></div><p class="eslot-muted">⚠️ = disekat outing pada hujung minggu slot.</p></div>`;
+        <thead><tr><th>Nama</th><th>Kelas</th><th>Baki slot</th><th>Sekat akan datang</th><th>Selesai</th><th>Tidak hadir</th><th>Jumlah slot</th></tr></thead>
+        <tbody>${rows.length ? rows.map((p) => `<tr><td>${esc(p.nama)}${p.sedang_hukuman ? " ⚠️" : ""}</td><td>${esc(p.kelas)}</td><td><strong>${p.baki}</strong></td><td>${p.sekat_akan_datang || 0}</td><td>${p.selesai}</td><td>${p.tidak_hadir + p.tidak_lengkap}</td><td>${p.jumlah}</td></tr>`).join("") : `<tr><td colspan="7" class="eslot-empty">Tiada rekod.</td></tr>`}</tbody>
+      </table></div><p class="eslot-muted">⚠️ = sedang disekat outing (tarikh slot / sekat outing).</p></div>`;
     panel.querySelectorAll("[data-pf]").forEach((b) => b.addEventListener("click", () => { state.pelatihFilter = b.dataset.pf; paintStaff(); }));
     bindActs(panel);
   }
@@ -839,14 +936,14 @@
     try {
       const data = await apiGet("getHukumanTicker");
       const list = (data && data.senarai) || [];
-      const wk = (data && data.hujung_minggu) || [];
+      const wk = julatOf(data);
       const parts = list.length
         ? wk.map((d) => {
           const rows = list.filter((r) => r.tarikh === d);
-          return rows.length ? `<b>${esc(fmtDate(d, true))}:</b> ${rows.map((r) => `${esc(r.nama)} (${esc(r.kelas)})`).join(", ")}` : "";
+          return rows.length ? `<b>${esc(fmtDate(d, true))}:</b> ${rows.map((r) => `${esc(r.nama)} (${esc(r.kelas)})${isSekat(r) ? " 🚫" : ""}`).join(", ")}` : "";
         }).filter(Boolean)
-        : [`Tiada pelatih dikenakan hukuman slot hujung minggu ini (${esc(fmtDate(wk[0]))} – ${esc(fmtDate(wk[1]))}).`];
-      if (list.length) parts.push("Lapor diri 6:00 pg – 12:00 tgh melalui eSlot");
+        : [`Tiada pelatih dikenakan hukuman dalam 7 hari ini (${esc(fmtDate(wk[0]))} – ${esc(fmtDate(wk[wk.length - 1]))}).`];
+      if (list.length) parts.push("🚫 = sekat outing • Slot bertugas: lapor diri melalui eSlot");
       const track = $("publicTickerTrack");
       track.innerHTML = parts.join('<span class="sep">•</span>');
       const len = track.textContent.length;
