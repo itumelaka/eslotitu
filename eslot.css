@@ -109,7 +109,7 @@ html body .itu-dlg,html body .itu-load,html body .gl-done-card,html body #authLo
 html body .itu-dlg:not(.closing){animation-name:eslotDlgIn}
 @keyframes eslotDlgIn{0%{opacity:0;transform:rotateX(-65deg) scale(.7)}60%{opacity:1;transform:rotateX(10deg) scale(1.03)}100%{opacity:1;transform:none}}
 /* 30 Dis 2026 (v1.2.0): kalendar bulanan gaya kalendar kuda + jenis hukuman */
-.eslot-cal{border:1px solid #d2dce3;border-radius:18px;padding:12px;background:#fff;margin:6px 0 14px}
+.eslot-cal{border:1px solid #d2dce3;border-radius:18px;padding:12px;background:#fff;margin:6px 0 14px;max-width:640px}
 .eslot-cal-mode{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .eslot-cal-mode button{flex:1;min-width:140px;min-height:42px;border-radius:12px;border:1px solid #d2dce3;background:#f4f7f9;color:#152e40;font:inherit;font-weight:800;cursor:pointer}
 .eslot-cal-mode button.active{background:#152e40;color:#ceff52;border-color:#152e40}
@@ -121,7 +121,7 @@ html body .itu-dlg:not(.closing){animation-name:eslotDlgIn}
 .eslot-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .eslot-cal-dow{text-align:center;font-size:.78rem;font-weight:800;color:#4d6170;padding:4px 0;text-transform:uppercase}
 .eslot-cal-dow.wk{color:#b42318}
-.eslot-cal-day{position:relative;aspect-ratio:1/1;min-height:44px;border-radius:12px;border:1px solid #e3e9ee;background:#fbfcfd;color:#152e40;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;transition:transform .12s,box-shadow .2s}
+.eslot-cal-day{position:relative;height:56px;border-radius:12px;border:1px solid #e3e9ee;background:#fbfcfd;color:#152e40;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;transition:transform .12s,box-shadow .2s}
 .eslot-cal-day b{font-size:1.05rem;font-weight:800}
 .eslot-cal-day i{font-style:normal;font-size:.8rem;line-height:1}
 .eslot-cal-day em{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:#f59e0b}
@@ -133,10 +133,10 @@ html body .itu-dlg:not(.closing){animation-name:eslotDlgIn}
 .eslot-cal-day.on-bertugas b{color:#152e40}
 .eslot-cal-day.on-sekat{background:#fde8e6;border-color:#b42318}
 .eslot-cal-day.on-sekat b{color:#b42318}
-.eslot-cal-blank{aspect-ratio:1/1}
+.eslot-cal-blank{height:56px}
 .eslot-cal-legend{margin:10px 0 4px;font-size:.85rem}
 .eslot-cal-sum{margin:4px 0 0;line-height:1.6;color:#152e40}
 .eslot-jenis-ticks{display:flex;gap:12px;flex-wrap:wrap}
 .eslot-jenis-ticks label{display:flex;align-items:center;gap:6px;font-weight:700;color:#152e40}
 .eslot-jenis-ticks input{width:18px;height:18px;accent-color:#152e40}
-@media (max-width:520px){.eslot-cal{padding:8px}.eslot-cal-grid{gap:4px}.eslot-cal-day{min-height:38px;border-radius:10px}.eslot-cal-day b{font-size:.95rem}}
+@media (max-width:520px){.eslot-cal{padding:8px}.eslot-cal-grid{gap:4px}.eslot-cal-day,.eslot-cal-blank{height:44px}.eslot-cal-day{border-radius:10px}.eslot-cal-day b{font-size:.95rem}}
