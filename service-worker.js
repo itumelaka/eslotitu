@@ -1,5 +1,5 @@
 // eSlot service worker: cache shell sahaja. API & gambar sentiasa network-only.
-const CACHE_NAME = "eslot-cache-v10";
+const CACHE_NAME = "eslot-cache-v11";
 const APP_SHELL_ASSETS = [
   "./",
   "./index.html",
