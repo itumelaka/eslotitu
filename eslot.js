@@ -609,7 +609,7 @@
 
   function slotRowHtml(r, acts) {
     return `<div class="eslot-row">
-      <div class="eslot-row-head"><div><strong>${esc(r.nama)}</strong> <span class="eslot-muted">${esc(r.kelas)}</span><br><span class="eslot-muted">${esc(fmtDate(r.tarikh, true))}</span><br><strong>${jenisLabel(r)}</strong></div>${badge(r.status)}</div>
+      <div class="eslot-row-head"><div><strong>${esc(r.nama)}</strong> <span class="eslot-muted">${esc(r.kelas)}</span><br><span class="eslot-muted">${esc(fmtDate(r.tarikh, true))}</span><br><strong>${jenisLabel(r)}</strong></div>${isSekat(r) && r.status === "DIJADUALKAN" ? `<span class="eslot-badge SEKAT">Disekat</span>` : badge(r.status)}</div>
       ${isSekat(r) ? `<p class="eslot-muted" style="margin:6px 0">Tiada tugas. Outing disekat pada tarikh ini (kecuali Kecemasan / Cuti Semester).</p>` : `<div class="eslot-times">
         <div><b>Lapor diri</b>${esc(fmtTime(r.masa_lapor))}${mapA(r.peta_lapor)}</div>
         <div><b>Bertugas</b>${esc(fmtTime(r.masa_bertugas))}${mapA(r.peta_bertugas)}</div>
