@@ -25,6 +25,7 @@ html body:has(#accessScreen:not(.hidden)) .eslot-footer{color:rgba(255,255,255,.
 
 .eslot-badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:800;letter-spacing:.2px;white-space:nowrap}
 .eslot-badge.DIJADUALKAN{background:#eef2f6;color:#41506a}
+.eslot-badge.SEKAT{background:#fde8e6;color:#b42318}
 .eslot-badge.LAPOR_DIRI{background:#e3f0fb;color:#1d5b8c}
 .eslot-badge.BERTUGAS{background:#fff4d6;color:#8a5a00}
 .eslot-badge.SELESAI{background:#e7f6ee;color:#1f6b49}
