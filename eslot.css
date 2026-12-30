@@ -101,3 +101,10 @@ html body:has(#accessScreen:not(.hidden)) .eslot-footer{color:rgba(255,255,255,.
 /* Teks wajib bergerak walaupun OS set "reduce motion" (glass.css matikan animasi dalam #accessScreen) */
 html body #accessScreen .eslot-ticker .eslot-ticker-track,html body #appWorkspace .eslot-ticker .eslot-ticker-track,html body .eslot-ticker .eslot-ticker-track{animation:eslotTicker var(--dur,30s) linear infinite !important}
 html body #accessScreen .eslot-ticker:hover .eslot-ticker-track,html body .eslot-ticker:hover .eslot-ticker-track{animation-play-state:paused !important}
+/* 30 Dis 2026 (v1.1.1): teks input login kekal nampak walaupun Chrome autofill */
+html body #accessScreen .access-panel input:-webkit-autofill,html body #accessScreen .access-panel input:-webkit-autofill:hover,html body #accessScreen .access-panel input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px #2b3d55 inset !important;box-shadow:0 0 0 1000px #2b3d55 inset !important;-webkit-text-fill-color:#ffffff !important;caret-color:#ffffff;transition:background-color 9999s ease-out 0s}
+/* 30 Dis 2026 (v1.1.1): semua popup & animasi 3D sentiasa di tengah skrin (termasuk telefon) */
+html body .itu-dlg-bg,html body .itu-load-bg,html body .gl-done,html body #authLoading:not([hidden]){position:fixed !important;inset:0 !important;height:100vh;height:100dvh;margin:0 !important;box-sizing:border-box;display:flex !important;align-items:center !important;justify-content:center !important}
+html body .itu-dlg,html body .itu-load,html body .gl-done-card,html body #authLoading .auth-loading-card{margin:auto !important;transform-origin:50% 50% !important}
+html body .itu-dlg:not(.closing){animation-name:eslotDlgIn}
+@keyframes eslotDlgIn{0%{opacity:0;transform:rotateX(-65deg) scale(.7)}60%{opacity:1;transform:rotateX(10deg) scale(1.03)}100%{opacity:1;transform:none}}
