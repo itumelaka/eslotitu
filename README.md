@@ -3,6 +3,7 @@
 PWA pemantauan hukuman slot pelatih SKM OLP (Institut Teknologi Unggas). Rupa sama seperti eOuting dan **berkongsi backend Google Apps Script + Google Sheets eOuting** (tab `HUKUMAN_SLOT`).
 
 - Live: https://itumelaka.github.io/eslotitu/
+- **Manual HEP/Admin:** [MANUAL-HEP.md](MANUAL-HEP.md)
 - Backend: `gas/Code.gs` dalam repo [itumelaka/eouting](https://github.com/itumelaka/eouting) (blok `eSLOT — HUKUMAN SLOT`).
 
 ## Flow
@@ -21,6 +22,10 @@ Nota: Batal slot asal tidak membatalkan slot gantinya; batalkan slot ganti secar
 ## Rupa
 - Ikon PWA "eS" (navy). Header hijau + oren dengan logo veterinar, TVET dan Jata kekal asal.
 - Ticker dipaksa bergerak walaupun OS set *reduce motion*.
+
+## Versi 1.2.1 (30 Dis 2026)
+- Lencana **Disekat** untuk rekod sekat outing (dashboard staf & sejarah pelatih). Petak kalendar dikecilkan (56px, maks 640px).
+- GAS **V32**: Telegram satu baris setiap pelatih (`tugas + sekat outing`). Frontend `eslot.js?v=8`, `eslot.css?v=10`, cache `eslot-cache-v14`.
 
 ## Versi 1.2.0 (30 Dis 2026)
 - **Tarikh bebas** (bukan Sabtu/Ahad sahaja) melalui **kalendar bulanan**. Setiap tarikh ada jenis: 🐔 **Slot bertugas** (lapor diri + gambar, macam sebelum ini) atau 🚫 **Sekat outing** (tiada tugas).
